@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StockBolt — point of sale, stock and accounts for hardware shops</title>
-<meta name="description" content="StockBolt runs a hardware shop's counter, stock and books on one Windows computer. Sell in USD and ZiG, keep stock you can trust, close every shift with a till that adds up. Works without internet. Try it free for 10 days.">
+<meta name="description" content="StockBolt runs a hardware shop's counter, stock and books on one Windows computer. Sell in USD, ZiG, Rand or Pula, keep stock you can trust, close every shift with a till that adds up. Works without internet. Try it free for 10 days.">
 <meta property="og:title" content="StockBolt — for hardware shops">
-<meta property="og:description" content="Point of sale, stock and accounts on one Windows computer. USD and ZiG. Works offline. 10 days free, then USD 120 once.">
+<meta property="og:description" content="Point of sale, stock and accounts on one Windows computer. USD, ZiG, Rand and Pula. Works offline. 10 days free, then USD 120 once.">
 <meta property="og:image" content="assets/pos.png">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,7 +92,9 @@
   .download { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; margin-top: 30px; }
   .download table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .download td { padding: 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .download td:first-child { color: var(--muted); width: 38%; padding-right: 12px; }
+  .download td:first-child { color: var(--muted); width: 24%; padding-right: 12px; }
+  .download td { padding-right: 12px; }
+  .specs th { text-align: left; font: 600 14px var(--head); color: var(--deep); padding: 0 12px 8px 0; border-bottom: 2px solid var(--sky); }
   .files a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; margin-bottom: 10px; color: var(--ink); }
   .files a strong { display: block; color: var(--blue); font-family: var(--head); font-size: 17px; }
   .files a:hover { border-color: var(--blue); }
@@ -130,9 +132,9 @@
     <div class="wrap">
       <div class="eyebrow">Point of sale · Stock · Accounts — for hardware shops</div>
       <h1>Know what's on your shelves and in your till. <em>Every day.</em></h1>
-      <p class="sub">StockBolt runs your shop's counter, stock and books on one Windows computer. Sell in USD and ZiG with the change worked out, keep stock that can't quietly go missing, and close every shift with a till that adds up.</p>
+      <p class="sub">StockBolt runs your shop's counter, stock and books on one Windows computer. Sell in USD, ZiG, Rand or Pula with the change worked out, keep stock that can't quietly go missing, and close every shift with a till that adds up.</p>
       <div class="actions">
-        <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest">Download the free trial</a>
+        <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download the free trial</a>
         <a class="btn line" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20I%27d%20like%20to%20know%20more.">WhatsApp us</a>
         <span class="note">10 days free · no card · works without internet</span>
       </div>
@@ -149,8 +151,8 @@
       <h2>Fewer surprises at the end of the day</h2>
       <div class="three">
         <div class="item">
-          <h3>Sell fast, in two currencies</h3>
-          <p>Scan a barcode or type a name. Customers pay in USD, ZiG, EcoCash, card or on account, even mixed in one sale. StockBolt works out the change and prints the receipt.</p>
+          <h3>Sell fast, in any currency</h3>
+          <p>Scan a barcode or type a name. Take USD, ZiG, Rand or Pula cash, EcoCash, OneMoney, InnBucks, card swipe, bank transfer or the customer's account, even mixed in one sale. StockBolt works out the change and prints the receipt.</p>
         </div>
         <div class="item">
           <h3>Stock you can trust</h3>
@@ -211,7 +213,7 @@
           <h3>Made for how shops really work</h3>
           <ul class="ticks">
             <li><strong>No internet needed.</strong> Your records stay on your own computer.</li>
-            <li><strong>USD and ZiG</strong> side by side, at the rate you set each morning.</li>
+            <li><strong>USD, ZiG, Rand and Pula</strong> side by side, at the rates you set each morning. Add another currency or payment method any time.</li>
             <li><strong>Each person signs in as themselves.</strong> Managers approve with a PIN, at the till or from another computer, and everything is on record.</li>
             <li><strong>A second till or an office PC</strong> joins the same records over your shop's Wi-Fi.</li>
             <li><strong>Locked backups</strong> every day, with a copy on a USB stick.</li>
@@ -228,7 +230,7 @@
             <li>Updates for StockBolt 1, free for life</li>
             <li>12 months of WhatsApp support</li>
           </ul>
-          <a class="btn solid" style="border-color:var(--sky);background:var(--sky);color:var(--night)" href="#download">Start the 10-day trial</a>
+          <a class="btn solid" style="border-color:var(--sky);background:var(--sky);color:var(--night)" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Start the 10-day trial</a>
           <p class="fine" style="margin-top:14px">No monthly fees. Pay once you've tried it in your own shop.</p>
         </div>
       </div>
@@ -240,9 +242,22 @@
       <div class="eyebrow">Getting started</div>
       <h2>Up and selling in an afternoon</h2>
       <div class="steps">
-        <div><h3>Get in touch</h3><p>Send us a WhatsApp, or download StockBolt below.</p></div>
+        <div><h3>Get in touch</h3><p>Send us a WhatsApp message, or download StockBolt below.</p></div>
         <div><h3>We set it up</h3><p>We install it on your counter computer and set up your shop, staff and stock with you.</p></div>
         <div><h3>Try, then buy</h3><p>Sell for 10 days free. If it works for you, buy the licence on WhatsApp in a minute.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-color:var(--sky);background:var(--mist)">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Coming soon</div>
+          <h3 style="font-size:22px">StockBolt for grocery stores and tuckshops</h3>
+          <p style="margin:6px 0 0;max-width:640px">The same reliable till, stock and books, shaped for shops that sell groceries and everyday goods. Send us a WhatsApp message to hear first when it's ready.</p>
+        </div>
+        <a class="btn line" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20please%20tell%20me%20when%20the%20grocery%20and%20tuckshop%20version%20is%20ready.">Tell me when it's ready</a>
       </div>
     </div>
   </section>
@@ -252,8 +267,9 @@
       <div class="eyebrow">Questions</div>
       <h2>Straight answers</h2>
       <div class="faq">
-        <details><summary>Does it need the internet?</summary><p>No. StockBolt works fully offline. Internet is only used to download it, check for updates and send us a WhatsApp.</p></details>
-        <details><summary>What computer do I need?</summary><p>A Windows 10 or 11 computer (64-bit), the kind most shops already have. A receipt printer and cash drawer are optional.</p></details>
+        <details><summary>Does it need the internet?</summary><p>No. StockBolt works fully offline. Internet is only used to download it, check for updates and send us a WhatsApp message.</p></details>
+        <details><summary>Which currencies and payments does it take?</summary><p>USD, ZiG, South African Rand and Botswana Pula out of the box, plus EcoCash, OneMoney, InnBucks, card swipe, bank transfer, customer accounts and customer credit. You choose which ones your shop uses, and can add another currency or method any time.</p></details>
+        <details><summary>What computer do I need?</summary><p>A Windows 10 or 11 computer (64-bit) with at least 4 GB of memory, the kind most shops already have. 8 GB and an SSD make it quicker. The full list is under <a href="#download">Download</a>. A receipt printer and cash drawer are optional.</p></details>
         <details><summary>Can I use it on more than one computer?</summary><p>Yes. One licence covers the shop: a second till or an office PC joins the main computer over your shop's network and works on the same records.</p></details>
         <details><summary>Where are my records kept? Who can see them?</summary><p>On your own computer, encrypted in the backups. StockBolt does not send your sales, stock or customers to anyone, including us.</p></details>
         <details><summary>What happens after the 10-day trial?</summary><p>Nothing is lost. StockBolt keeps every record and still lets you view, print, export and back up, but it stops selling until you enter a licence key. Buying takes one WhatsApp message from inside StockBolt.</p></details>
@@ -269,15 +285,22 @@
       <h2>Try StockBolt free for 10 days</h2>
       <div class="download">
         <div>
-          <table>
-            <tr><td>Computer</td><td>Windows 10 or 11, 64-bit</td></tr>
-            <tr><td>Space</td><td>About 500 MB, plus room for your records</td></tr>
-            <tr><td>Installing</td><td>Run the installer and choose <strong>Main PC</strong>. Windows may say "Windows protected your PC": click <strong>More info</strong>, then <strong>Run anyway</strong>.</td></tr>
-            <tr><td>Internet</td><td>Only for the download</td></tr>
+          <h3 style="margin-bottom:10px">What your computer needs</h3>
+          <table class="specs">
+            <tr><th></th><th>Minimum</th><th>Recommended</th></tr>
+            <tr><td>Windows</td><td>Windows 10, 64-bit</td><td>Windows 11, 64-bit</td></tr>
+            <tr><td>Processor</td><td>Dual-core 64-bit, 2 GHz (Intel Celeron / Pentium, 2015 or newer)</td><td>Intel Core i3 (8th generation) or AMD Ryzen 3, or better</td></tr>
+            <tr><td>Memory (RAM)</td><td>4 GB</td><td>8 GB</td></tr>
+            <tr><td>Free disk space</td><td>2 GB</td><td>10 GB on an SSD (room for years of records and daily backups)</td></tr>
+            <tr><td>Screen</td><td>1280 × 720</td><td>1366 × 768 or Full HD</td></tr>
+            <tr><td>Backups</td><td>A USB stick</td><td>A USB stick kept away from the shop</td></tr>
+            <tr><td>Extra till or office PC</td><td>Same as above, on the shop's network</td><td>A cable or a good Wi-Fi router to the main PC</td></tr>
           </table>
+          <p style="font-size:14px;color:var(--muted);margin:12px 0 0">Optional: an 80 mm receipt printer with a Windows driver, a USB barcode scanner, and a cash drawer that opens from the printer. Internet is needed only for the download and updates.</p>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Installing: run the installer and choose <strong>Main PC</strong>. If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
         </div>
         <div class="files">
-          <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest"><strong>StockBolt installer</strong>The newest version, about 120 MB</a>
+          <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download><strong>StockBolt installer</strong><span data-download-info>The newest version, about 120 MB</span></a>
           <a href="assets/StockBolt-Brochure.pdf"><strong>Brochure (PDF)</strong>Two pages to print or share</a>
           <a href="assets/StockBolt-Master-Services-Agreement.pdf"><strong>Terms (PDF)</strong>Our Master Services Agreement</a>
         </div>
@@ -301,7 +324,7 @@
       </div>
       <div>
         <h3>Get it</h3>
-        <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest">Download</a><br>
+        <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download</a><br>
         <a href="assets/StockBolt-Brochure.pdf">Brochure</a><br>
         <a href="assets/StockBolt-Master-Services-Agreement.pdf">Terms</a>
       </div>
@@ -309,5 +332,38 @@
     <div class="legal">© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). All rights reserved. Screenshots show a fictional demo shop.</div>
   </div>
 </footer>
+<script>
+/* "Download" starts the newest installer at once. The installer's name carries its version
+   (StockBoltSetup-1.0.5.exe), so we ask GitHub which release is newest when the page opens.
+   If GitHub can't be reached, the links still open the releases page. */
+(function () {
+  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases/latest";
+  var links = document.querySelectorAll("[data-download]");
+  var setup = null;
+  var ready = fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return null;
+      var exe = rel.assets.filter(function (a) { return /^StockBoltSetup-.*\.exe$/i.test(a.name); })[0];
+      if (!exe) return null;
+      setup = exe.browser_download_url;
+      var size = Math.round(exe.size / 1048576);
+      var version = String(rel.tag_name || "").replace(/^v/, "");
+      links.forEach(function (a) { a.href = setup; a.setAttribute("download", exe.name); });
+      var info = document.querySelector("[data-download-info]");
+      if (info) info.textContent = "Version " + version + ", " + size + " MB, starts downloading at once";
+      return setup;
+    })
+    .catch(function () { return null; });
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (setup) return; /* the link already points at the installer */
+      e.preventDefault();
+      var fallback = a.getAttribute("href");
+      ready.then(function (url) { window.location.href = url || fallback; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
