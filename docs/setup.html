@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up StockBolt — step-by-step guide</title>
+<meta name="description" content="Set up StockBolt on your shop's computer in about an hour: download, install, the setup wizard, staff, products, your first sale and backups. Stuck? Call or WhatsApp us.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0B2540; --deep: #0F5FAE; --blue: #1677D2; --sky: #4FB3F6; --mist: #E3F2FD;
+    --pale: #F3F8FD; --ink: #1B2633; --muted: #5B6B7C; --rule: #D5E1EC; --white: #FFFFFF;
+    --warn: #FFF6E5; --warn-line: #F0A92E;
+    --head: "Chakra Petch", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 16px/1.65 var(--body); }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--head); color: var(--night); line-height: 1.2; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); margin: 0 0 12px; }
+  h2 { font-size: 27px; margin: 0 0 14px; padding-top: 12px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  header.top { border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--white); z-index: 5; }
+  header.top .bar { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  .brand span { font: 700 19px/1 var(--head); color: var(--night); }
+  .btn { display: inline-block; font: 600 15px/1 var(--body); padding: 11px 16px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--blue); background: var(--white); color: var(--blue); cursor: pointer; }
+  .btn.solid { background: var(--blue); color: var(--white); }
+  .layout { max-width: 1120px; margin: 0 auto; padding: 36px 20px 60px; display: grid; grid-template-columns: 250px 1fr; gap: 44px; }
+  nav.toc { position: sticky; top: 84px; align-self: start; font-size: 14.5px; }
+  nav.toc .label { font: 600 12px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  nav.toc a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0 5px 12px; border-left: 2px solid var(--rule); }
+  nav.toc a:hover { color: var(--blue); border-left-color: var(--sky); }
+  main { min-width: 0; max-width: 780px; }
+  section { padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+  .help { background: var(--night); color: #DDE8F3; border-radius: 12px; padding: 22px 24px; margin: 0 0 30px; }
+  .help h2 { color: var(--white); font-size: 21px; padding: 0; margin: 0 0 8px; }
+  .help p { margin: 6px 0; }
+  .help a { color: var(--white); font-weight: 600; }
+  .help .hours { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 12px 0 4px; }
+  .help .hours b { color: var(--sky); font-weight: 600; }
+  .help .after { font-size: 14px; color: #9FB4C8; }
+  .print-only { display: none; }
+  .note { background: var(--mist); border-left: 4px solid var(--sky); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .warn { background: var(--warn); border-left: 4px solid var(--warn-line); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .stuck { font-size: 15px; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 10px; margin-top: 18px; }
+  ol, ul { padding-left: 24px; }
+  li { margin: 6px 0; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { position: relative; padding-left: 30px; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 2px solid var(--blue); border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0 6px; }
+  th { text-align: left; font: 600 14px var(--head); color: var(--deep); border-bottom: 2px solid var(--sky); padding: 8px 10px 8px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .screen { font-weight: 600; color: var(--night); }
+  .ui { font-weight: 600; }
+  kbd { font: 600 13px var(--body); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; background: var(--pale); }
+  .step-tag { display: inline-block; font: 600 13px/1 var(--head); color: var(--white); background: var(--blue); border-radius: 4px; padding: 5px 8px; margin-right: 8px; vertical-align: 3px; }
+  footer { background: var(--night); color: #9FB4C8; font-size: 14px; padding: 26px 20px; text-align: center; }
+  footer a { color: var(--white); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 10px; }
+    nav.toc { position: static; }
+    td:first-child { white-space: normal; }
+    table, tbody, tr, td, th { font-size: 14.5px; }
+  }
+  @media print {
+    header.top, nav.toc, .no-print, footer { display: none !important; }
+    .layout { display: block; padding: 0; }
+    body { font-size: 12.5px; }
+    .help { background: none; color: var(--ink); border: 2px solid var(--night); }
+    .help h2, .help a, .help .hours b { color: var(--night); }
+    .help .after { color: var(--muted); }
+    .print-only { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 16px var(--head); color: var(--night); }
+    .print-only img { width: 22px; height: 22px; }
+    section { break-inside: auto; }
+    h2 { break-after: avoid; }
+    table, .note, .warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="assets/logo.png" alt=""><span>STOCKBOLT</span></a>
+    <div class="no-print" style="display:flex;gap:10px">
+      <a class="btn" href="assets/StockBolt-Setup-Guide.pdf">PDF</a>
+      <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download StockBolt</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc no-print">
+    <div class="label">On this page</div>
+    <a href="#help">Getting help</a>
+    <a href="#before">Before you start</a>
+    <a href="#install">1. Install StockBolt</a>
+    <a href="#wizard">2. The setup wizard</a>
+    <a href="#first">3. First steps in the shop</a>
+    <a href="#backups">4. Backups</a>
+    <a href="#licence">The trial and the licence</a>
+    <a href="#daily">The daily routine</a>
+    <a href="#second">A second computer</a>
+    <a href="#problems">If something goes wrong</a>
+    <a href="#done">Final checklist</a>
+  </nav>
+
+  <main>
+    <div class="print-only"><img src="assets/logo.png" alt="">STOCKBOLT · bytekeith-k.github.io/stockbolt-releases</div>
+    <h1>Setting up StockBolt</h1>
+    <p class="lede">From the download to your first sale in about an hour. Follow the steps in order: every screen named here is exactly what you'll see. You don't need to be technical.</p>
+
+    <div class="help" id="help">
+      <h2>Not sure of a step? Call us.</h2>
+      <p>Don't guess on anything that matters, like your account, the recovery key or the backups. Call or WhatsApp us, and we'll talk you through it.</p>
+      <p>Phone or WhatsApp: <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a><br>Email: <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a></p>
+      <div class="hours">
+        <b>Monday to Friday</b><span>08:00 – 17:00</span>
+        <b>Saturday and Sunday</b><span>08:00 – 13:00</span>
+      </div>
+      <p class="after">Outside these hours, send a WhatsApp message with a photo of the screen and the step you're on; we'll reply as soon as we're back.</p>
+    </div>
+
+    <section id="before">
+      <h2>Before you start</h2>
+      <h3>Your computer</h3>
+      <ul class="check">
+        <li>Windows 10 or Windows 11, <strong>64-bit</strong>, with at least <strong>4 GB</strong> of memory (8 GB is better) and <strong>2 GB</strong> of free disk space. <a href="./#download">Full requirements</a>.</li>
+        <li>You can approve the Windows question <em>"Do you want to allow this app to make changes to your device?"</em>. If your PC asks for an administrator's password there, the person who owns the computer must type it.</li>
+        <li>Internet for the download only. StockBolt works without internet afterwards.</li>
+      </ul>
+      <p>Install StockBolt on the computer that will be the shop's <strong>main computer</strong>: it keeps the records and the backups. In a one-computer shop, that's the counter PC. With several PCs, choose the one that stays on all day.</p>
+      <h3>Have these ready</h3>
+      <ul class="check">
+        <li>The shop's details: trading name, address, phone numbers, and the TIN and VAT number if the shop is VAT-registered.</li>
+        <li>Today's exchange rate the shop uses, for example USD 1 = ZiG 27.00.</li>
+        <li>A USB stick (8 GB or more) for a second copy of the backups.</li>
+        <li>Paper and a pen, for the owner's <strong>recovery key</strong>.</li>
+        <li>The names of the people who will use StockBolt and what each one does.</li>
+        <li>Your product list with prices. Start with the 20 to 50 best sellers; the rest can come later.</li>
+        <li>The receipt printer and cash drawer, if you have them, plugged in and switched on, with the printer's Windows driver installed.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2><span class="step-tag">STEP 1</span>Install StockBolt</h2>
+      <ol>
+        <li>On the main computer, click <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download StockBolt</a> (also on our <a href="./">website</a>). The file <strong>StockBoltSetup-<span data-version>1.0.5</span>.exe</strong> (about 120 MB) goes to your <strong>Downloads</strong> folder.
+          <div class="note">If the browser warns that the file "isn't commonly downloaded", choose to keep it. In Microsoft Edge: click <strong>…</strong> next to the warning, then <strong>Keep</strong>, then <strong>Show more</strong> and <strong>Keep anyway</strong>.</div></li>
+        <li>Open the downloaded file. If Windows says <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. This is normal for new software.</li>
+        <li>Windows asks <em>"Do you want to allow this app to make changes to your device?"</em>: click <strong>Yes</strong>.</li>
+        <li><span class="screen">License Agreement</span>: read it, choose <strong>I accept the agreement</strong>, click <strong>Next</strong>.</li>
+        <li><span class="screen">Which computer is this?</span>: choose <strong>The shop's main computer (keeps the records and the backups)</strong>, click <strong>Next</strong>.</li>
+        <li><span class="screen">Select Destination Location</span>: leave it as it is, click <strong>Next</strong>.</li>
+        <li><span class="screen">Select Additional Tasks</span>: keep <strong>Put a StockBolt icon on the desktop</strong> ticked, click <strong>Next</strong>.</li>
+        <li><span class="screen">Ready to Install</span>: click <strong>Install</strong>.</li>
+        <li>When it says <strong>"Setting up the shop database (about a minute)…"</strong>, wait. Don't close it or switch the computer off.</li>
+        <li>On the last screen, keep <strong>Open StockBolt now</strong> ticked and click <strong>Finish</strong>. StockBolt opens on the setup wizard.</li>
+      </ol>
+      <div class="warn">If a message says <strong>"StockBolt was installed, but its database could not be set up"</strong>: nothing is lost. Run the same installer again; it carries on where it stopped. If it fails again, call us.</div>
+      <p class="stuck">Stuck on a step? Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a>.</p>
+    </section>
+
+    <section id="wizard">
+      <h2><span class="step-tag">STEP 2</span>The setup wizard</h2>
+      <p>About ten minutes. The steps are listed down the left. Use <strong>Next</strong> and <strong>Back</strong> at the bottom: nothing is saved until you click <strong>Create my shop</strong> at the end. The owner should do this step, because some answers are theirs alone.</p>
+      <table>
+        <tr><th>Screen</th><th>What to do</th></tr>
+        <tr><td>Welcome</td><td>Keep <strong>English</strong>. Choose <strong>Set up a new shop</strong>. (<strong>Restore an existing shop</strong> is only for moving to a new computer from a backup.)</td></tr>
+        <tr><td>Licence</td><td>Keep <strong>Start the free 10-day trial</strong> selected. During the trial everything works, and receipts are marked TRIAL. You buy the licence later from inside StockBolt.</td></tr>
+        <tr><td>Business identity</td><td>Type the <strong>Trading name</strong> exactly as customers know it: it prints on every receipt. Add the address, city, phone(s) and email. Tick <strong>This business is registered for VAT</strong> only if it is, then add the TIN and VAT registration number. Add your logo with <strong>Choose logo…</strong> if you have one (a clear photo works).</td></tr>
+        <tr><td>Currencies</td><td><strong>Base reporting currency</strong>: USD (all reports total in it). Under <strong>Currencies you accept</strong>, tick the ones you take (usually USD and ZiG) and type <strong>today's rate</strong> for each, for example 27.00 for USD 1 = ZiG 27.00.</td></tr>
+        <tr><td>Tax</td><td>Only if you ticked VAT. Type the standard VAT rate (confirm it with ZIMRA). Keep <strong>My selling prices already include VAT</strong> ticked if your shelf prices include it, as most shops' do.</td></tr>
+        <tr><td>Document numbering</td><td>Leave it as it is.</td></tr>
+        <tr><td>Receipt layout</td><td>Choose the <strong>Paper</strong>: 80 mm or 58 mm thermal roll for a receipt printer, or A4 / A5 for an ordinary printer. Check the thank-you and returns lines. Tick <strong>We have a receipt printer</strong> and <strong>We have a cash drawer that opens from the receipt printer</strong> only if you do.</td></tr>
+        <tr><td>Your account</td><td>The <strong>owner</strong> types their <strong>Full name</strong>, a <strong>Username</strong>, a <strong>Password</strong> (at least 8 characters, typed twice) and an <strong>Approval PIN</strong> (4 to 6 digits). This is the shop's only administrator. Don't share it.</td></tr>
+        <tr><td>Recovery key</td><td><strong>Write the key on paper</strong> (or click <strong>Print</strong>) and keep it at home, not near the computer. It's the only way back in if the password is ever lost. Then tick <strong>I have printed or written down the recovery key</strong>.</td></tr>
+        <tr><td>Backups</td><td>Leave the <strong>Backup folder</strong> as it is. Plug in the USB stick and choose it as the <strong>Second location (recommended)</strong>. Click <strong>Run test backup</strong> and wait for the ✓. The wizard won't continue without it. Keep <strong>Check for updates automatically</strong> ticked.</td></tr>
+        <tr><td>Import data</td><td>Skip it: click <strong>Next</strong>. You'll add products in Step 3.</td></tr>
+        <tr><td>Finish</td><td>Check the summary, then click <strong>Create my shop</strong> and wait while it says "Creating your shop…".</td></tr>
+      </table>
+      <p>StockBolt then shows the sign-in screen. Sign in with the username and password you just chose.</p>
+      <p class="stuck">Unsure about the VAT, currencies or recovery key? Call us before you click <strong>Create my shop</strong>.</p>
+    </section>
+
+    <section id="first">
+      <h2><span class="step-tag">STEP 3</span>First steps in the shop</h2>
+      <p>Signed in as the owner, do these in order.</p>
+
+      <h3>1. Add your staff</h3>
+      <p><strong>Settings → Users → Add user</strong>. Give every person their own account, never a shared one: StockBolt records who did what.</p>
+      <table>
+        <tr><th>Role</th><th>For</th></tr>
+        <tr><td>Manager</td><td>Whoever runs the shop day to day. Approves discounts, refunds and similar requests with their <strong>PIN</strong>.</td></tr>
+        <tr><td>Cashier</td><td>Till staff: selling, payments, their own shift.</td></tr>
+        <tr><td>Stock Controller</td><td>The stores person: products, deliveries, stock counts.</td></tr>
+        <tr><td>Accountant</td><td>The bookkeeper: expenses, supplier payments, reports. No selling.</td></tr>
+      </table>
+      <p>Give each person a temporary password; they choose their own the first time they sign in. Give every manager an approval PIN (4 to 6 digits).</p>
+
+      <h3>2. Check today's exchange rate</h3>
+      <p><strong>Settings → Exchange rates → Set today's rate</strong>. The rate shows at the top of every screen. Update it each morning when it changes.</p>
+
+      <h3>3. Add products and their stock</h3>
+      <ol>
+        <li><strong>Inventory → Products → Add product</strong>. Type the name, the selling price and, if it has one, the barcode (scan it). Save.</li>
+        <li>Select the product and click <strong>Add stock</strong>. Type how many you have now and what each one cost you.</li>
+        <li>Do the best sellers first. Long lists can come from Excel with <strong>Import from Excel</strong>.</li>
+      </ol>
+      <div class="note">Stock can never go below zero: a product with no stock can't be sold until you add stock.</div>
+
+      <h3>4. Open the first shift</h3>
+      <p>Sign in as the cashier. On the <strong>Till</strong> page, click <strong>Open shift</strong>, count the cash in the drawer (the float) and type it in.</p>
+
+      <h3>5. Make a test sale</h3>
+      <p>On the <strong>POS</strong> page, scan or search a product, press <strong>PAY (F12)</strong>, choose <strong>Cash</strong>, type what the customer gave and finish. StockBolt shows the change to give, and the receipt prints (or opens as a PDF).</p>
+
+      <h3>6. Close the shift and the day</h3>
+      <p>The cashier clicks <strong>Close shift</strong> and types the cash counted. They don't see the expected amount first. StockBolt then shows whether it matches, and a manager can open <strong>How the cash adds up</strong> to see why. At the end of the day the manager clicks <strong>Close today</strong>: a backup runs and the day report opens. If you trade again after closing, a manager clicks <strong>Reopen today</strong>.</p>
+    </section>
+
+    <section id="backups">
+      <h2><span class="step-tag">STEP 4</span>Backups</h2>
+      <p>StockBolt backs itself up while it's open, when a day is closed and when it closes. Backups are locked (encrypted), so a lost USB stick shows nothing to anyone.</p>
+      <ul>
+        <li><strong>The USB stick</strong> gets a second copy of each backup. Take it home once a week and bring it back: if the computer is stolen or burns, that copy saves your shop.</li>
+        <li><strong>Check it works:</strong> Settings → Backup → <strong>Back up now</strong>. The new backup must appear in the list underneath.</li>
+        <li><strong>Restoring</strong> is only for a disaster: Settings → Backup → <strong>Restore from a backup…</strong>, with the owner's password. On a new computer you'll need the <strong>recovery key</strong>. Call us first.</li>
+      </ul>
+      <p>The dashboard warns you if no backup has worked for 24 hours.</p>
+    </section>
+
+    <section id="licence">
+      <h2>The 10-day trial and buying the licence</h2>
+      <p>Everything works for <strong>10 days</strong>. The top bar shows the days left, and reminders appear in the last 5 days. When the trial ends, StockBolt keeps every record and still lets you view, print, export and back up, but it <strong>stops selling</strong> until you enter a licence key.</p>
+      <ol>
+        <li>On the <strong>main computer</strong>, the owner opens <strong>Settings → Licence</strong> (or clicks <strong>Buy a licence</strong> on the trial banner).</li>
+        <li>Click <strong>Buy on WhatsApp</strong>: WhatsApp opens with your shop's name and Machine ID already typed. No internet on that computer? Click <strong>Copy message</strong> and send it from your phone.</li>
+        <li>After payment you receive your <strong>licence key</strong> on WhatsApp.</li>
+        <li>Paste it under <strong>Enter a licence key</strong> and click <strong>Activate</strong>. The top bar changes to <strong>Licensed</strong>.</li>
+      </ol>
+      <div class="note">A key works only on the computer it was made for. If you replace the main computer later, ask us to move the licence. And don't change the computer's date or time to stretch the trial: StockBolt notices, and the trial doesn't come back.</div>
+    </section>
+
+    <section id="daily">
+      <h2>The daily routine</h2>
+      <h3>Cashier</h3>
+      <ol>
+        <li>Sign in with their own name. Open the shift on the <strong>Till</strong> page and count the float.</li>
+        <li>Sell on the <strong>POS</strong>: scan or search, <strong>PAY (F12)</strong>, choose how the customer pays, give the change shown.</li>
+        <li>A discount, refund or price change may need a manager: the manager types their PIN on the cashier's screen, or approves it from the bell on another computer.</li>
+        <li>Going on break: click the <strong>lock</strong> at the top. The shift and the cart stay as they are.</li>
+        <li>End of shift: <strong>Close shift</strong>, count the cash honestly, then sign out.</li>
+      </ol>
+      <h3>Manager</h3>
+      <ol>
+        <li>Each morning: set today's exchange rate if it changed.</li>
+        <li>During the day: watch the <strong>bell</strong> at the top for approval requests and messages.</li>
+        <li>At the end of the day: make sure every shift is closed, then <strong>Close today</strong>.</li>
+      </ol>
+      <p>Only one StockBolt opens per computer. To change who is working, the current person signs out (or locks), then the next signs in. Never share passwords or PINs.</p>
+    </section>
+
+    <section id="second">
+      <h2>Optional: a second computer</h2>
+      <p>A second till or an office PC works on the same records over the shop's network (Wi-Fi or cable). Both computers must be on the same network, and the main computer must be on. We suggest a quick call with us for this step.</p>
+      <ol>
+        <li>On the <strong>second computer</strong>, download and run the same installer. On <span class="screen">Which computer is this?</span> choose <strong>Join a shop</strong>.</li>
+        <li>On the <strong>main computer</strong>, the owner goes to <strong>Settings → Computers → Add a computer</strong>. A code appears; it works for a few minutes.</li>
+        <li>On the second computer, StockBolt opens on <span class="screen">Join this computer to the shop</span>. Choose the main computer in the list (or type its name), type the code and click <strong>Join</strong>.</li>
+        <li>The new computer shows as joined on the main computer. If it will sell, it gets its own till and its own shifts.</li>
+      </ol>
+      <p>Backups, the licence and adding computers are done on the main computer only.</p>
+    </section>
+
+    <section id="problems">
+      <h2>If something goes wrong</h2>
+      <table>
+        <tr><th>What you see</th><th>What to do</th></tr>
+        <tr><td>"Windows protected your PC"</td><td>Click <strong>More info</strong>, then <strong>Run anyway</strong>.</td></tr>
+        <tr><td>"…its database could not be set up"</td><td>Run the same installer again. Still failing: call us.</td></tr>
+        <tr><td>"StockBolt is already open"</td><td>It's already running: use that window (check the taskbar). To change user, sign out there first.</td></tr>
+        <tr><td>"Out of stock." on a sale</td><td>Add stock: Inventory → Products → <strong>Add stock</strong>, or receive the delivery.</td></tr>
+        <tr><td>"…'s shift is open on this till"</td><td>That person (or a manager) closes their shift on the Till page first. If your staff share one drawer, a manager can turn on <strong>Cashiers share one cash box</strong> in Settings → Rules &amp; limits.</td></tr>
+        <tr><td>The day is closed</td><td>A manager clicks <strong>Reopen today</strong> on the Till page.</td></tr>
+        <tr><td>The cash count doesn't match</td><td>Count again. If it's still different, a manager adds a short note explaining it on the Till page.</td></tr>
+        <tr><td>The second PC can't find the main computer</td><td>Both must be on the same network and the main computer switched on. Type the main computer's name in the box.</td></tr>
+        <tr><td>Anything else</td><td>Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a>. A photo of the screen helps.</td></tr>
+      </table>
+    </section>
+
+    <section id="done" style="border-bottom:0">
+      <h2>Final checklist</h2>
+      <ul class="check">
+        <li>The owner can sign in, and the recovery key is on paper, away from the computer.</li>
+        <li>Every staff member has their own account and has signed in once.</li>
+        <li>Managers have an approval PIN.</li>
+        <li>Today's exchange rate is set.</li>
+        <li>The best sellers are in, with their stock.</li>
+        <li>A test sale printed a receipt (or saved a PDF), and the cash drawer opened if you have one.</li>
+        <li><strong>Back up now</strong> worked, and the USB stick has its copy.</li>
+        <li>You know when the trial ends and how to buy the licence.</li>
+        <li>Our numbers are written down near the till: +263 78 666 9349 and +263 77 945 6412.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). <a href="./">StockBolt website</a> · <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a></footer>
+
+<script>
+(function () {
+  var links = document.querySelectorAll("[data-download]");
+  fetch("https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var exe = rel.assets.filter(function (a) { return /^StockBoltSetup-.*\.exe$/i.test(a.name); })[0];
+      if (!exe) return;
+      links.forEach(function (a) { a.href = exe.browser_download_url; a.setAttribute("download", exe.name); });
+      var v = String(rel.tag_name || "").replace(/^v/, "");
+      document.querySelectorAll("[data-version]").forEach(function (s) { s.textContent = v; });
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

@@ -98,6 +98,11 @@
   .files a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; margin-bottom: 10px; color: var(--ink); }
   .files a strong { display: block; color: var(--blue); font-family: var(--head); font-size: 17px; }
   .files a:hover { border-color: var(--blue); }
+  .nextbar { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; background: var(--night); color: var(--white); border-radius: 12px; padding: 16px 18px; display: none; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 16px 40px -12px rgba(11,37,64,.5); z-index: 20; }
+  .nextbar.show { display: flex; flex-wrap: wrap; }
+  .nextbar p { margin: 0; font-size: 15px; }
+  .nextbar .btn { border-color: var(--sky); background: var(--sky); color: var(--night); }
+  .nextbar button.close { background: none; border: 0; color: #9FB4C8; font-size: 22px; cursor: pointer; line-height: 1; }
   footer { background: var(--night); color: #C9D7E6; padding: 44px 0 30px; font-size: 15px; }
   footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
   footer h3 { color: var(--white); font-size: 16px; margin-bottom: 10px; }
@@ -123,6 +128,7 @@
       <a href="#features">Features</a>
       <a href="#price">Price</a>
       <a href="#questions">Questions</a>
+      <a href="setup.html">Setup guide</a>
       <a class="btn solid" href="#download">Free trial</a>
     </nav>
   </div>
@@ -169,8 +175,8 @@
           <p>Cement, steel and paint by the piece, the bag or the pack, deliveries with transport costs shared into the stock price, credit customers and supplier bills.</p>
         </div>
         <div class="item">
-          <h3>Local people, not a call centre</h3>
-          <p>We come to your shop, install it, set it up with you and train your staff. When you need help, a WhatsApp message reaches the people who built it.</p>
+          <h3>Help when you need it</h3>
+          <p>Set it up yourself in about an hour with our <a href="setup.html">step-by-step guide</a>: every screen it names is exactly what you'll see. Unsure of a step? Call or WhatsApp the people who built it.</p>
         </div>
         <div class="item">
           <h3>Grows with your shop</h3>
@@ -240,7 +246,7 @@
           <div class="amount">USD 120<small>once</small></div>
           <ul>
             <li>All features, on all the shop's computers</li>
-            <li>Installation and a training visit</li>
+            <li>A step-by-step setup guide, and help by phone or WhatsApp</li>
             <li>Updates for StockBolt 1, free for life</li>
             <li>12 months of WhatsApp support</li>
           </ul>
@@ -254,10 +260,10 @@
   <section class="tint">
     <div class="wrap">
       <div class="eyebrow">Getting started</div>
-      <h2>Up and selling in an afternoon</h2>
+      <h2>Up and selling in about an hour</h2>
       <div class="steps">
-        <div><h3>Get in touch</h3><p>Send us a WhatsApp message, or download StockBolt below.</p></div>
-        <div><h3>We set it up</h3><p>We install it on your counter computer and set up your shop, staff and stock with you.</p></div>
+        <div><h3>Download it</h3><p>Click <a href="#download">Download the free trial</a> on the computer at your counter.</p></div>
+        <div><h3>Follow the guide</h3><p>Our <a href="setup.html">setup guide</a> takes you from install to your first sale. Unsure of a step? Call us.</p></div>
         <div><h3>Try, then buy</h3><p>Sell for 10 days free. If it works for you, buy the licence on WhatsApp in a minute.</p></div>
       </div>
     </div>
@@ -288,7 +294,8 @@
         <details><summary>Where are my records kept? Who can see them?</summary><p>On your own computer, encrypted in the backups. StockBolt does not send your sales, stock or customers to anyone, including us.</p></details>
         <details><summary>What happens after the 10-day trial?</summary><p>Nothing is lost. StockBolt keeps every record and still lets you view, print, export and back up, but it stops selling until you enter a licence key. Buying takes one WhatsApp message from inside StockBolt.</p></details>
         <details><summary>Does StockBolt send invoices to ZIMRA?</summary><p>Not yet: ZIMRA fiscalisation is our next big update. Until then StockBolt suits shops that are not VAT-registered, or shops that issue their tax invoices with a separate fiscal device.</p></details>
-        <details><summary>What if something goes wrong?</summary><p>WhatsApp us on +263 78 666 9349 or +263 77 945 6412. Support is included for the first 12 months, and updates are free.</p></details>
+        <details><summary>Who installs it? Do you come to the shop?</summary><p>You install it yourself: download it, then follow our <a href="setup.html">setup guide</a>, which shows every screen in order and takes about an hour. If you're unsure of any step, call or WhatsApp us and we'll talk you through it on the phone, wherever you are in Zimbabwe.</p></details>
+        <details><summary>When can I reach you?</summary><p>Call or WhatsApp +263 78 666 9349 or +263 77 945 6412. Monday to Friday 08:00 – 17:00; Saturday and Sunday 08:00 – 13:00. Outside those hours, send a WhatsApp message with a photo of the screen, and we'll reply as soon as we're back. Support is included for the first 12 months, and updates are free.</p></details>
       </div>
     </div>
   </section>
@@ -311,9 +318,10 @@
             <tr><td>Extra till or office PC</td><td>Same as above, on the shop's network</td><td>A cable or a good Wi-Fi router to the main PC</td></tr>
           </table>
           <p style="font-size:14px;color:var(--muted);margin:12px 0 0">Optional: an 80 mm receipt printer with a Windows driver, a USB barcode scanner, and a cash drawer that opens from the printer. Internet is needed only for the download and updates.</p>
-          <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Installing: run the installer and choose <strong>Main PC</strong>. If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Installing: follow the <a href="setup.html">setup guide</a>, step by step. If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
         </div>
         <div class="files">
+          <a href="setup.html" style="border-color:var(--sky);background:var(--mist)"><strong>Setup guide: read this first</strong>Install, set up your shop and make your first sale, step by step</a>
           <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download><strong>StockBolt installer</strong><span data-download-info>The newest version, about 120 MB</span></a>
           <a href="assets/StockBolt-Brochure.pdf"><strong>Brochure (PDF)</strong>Two pages to print or share</a>
           <a href="assets/StockBolt-Master-Services-Agreement.pdf"><strong>Terms (PDF)</strong>Our Master Services Agreement</a>
@@ -346,6 +354,10 @@
     <div class="legal">© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). All rights reserved. Screenshots show a fictional demo shop.</div>
   </div>
 </footer>
+<div class="nextbar" id="nextbar" role="status">
+  <p><strong>Your download has started.</strong><br>Next: follow the setup guide, step by step.</p>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn" href="setup.html">Open the setup guide</a><button class="close" aria-label="Close" onclick="this.closest('.nextbar').classList.remove('show')">×</button></div>
+</div>
 <script>
 /* "Download" starts the newest installer at once. The installer's name carries its version
    (StockBoltSetup-1.0.5.exe), so we ask GitHub which release is newest when the page opens.
@@ -369,8 +381,13 @@
       return setup;
     })
     .catch(function () { return null; });
+  function showNext() {
+    var bar = document.getElementById("nextbar");
+    if (bar) bar.classList.add("show");
+  }
   links.forEach(function (a) {
     a.addEventListener("click", function (e) {
+      showNext();
       if (setup) return; /* the link already points at the installer */
       e.preventDefault();
       var fallback = a.getAttribute("href");
