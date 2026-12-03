@@ -153,7 +153,7 @@
     <section id="install">
       <h2><span class="step-tag">STEP 1</span>Install StockBolt</h2>
       <ol>
-        <li>On the main computer, click <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download StockBolt</a> (also on our <a href="./">website</a>). The file <strong>StockBoltSetup-<span data-version>1.0.5</span>.exe</strong> (about 120 MB) goes to your <strong>Downloads</strong> folder.
+        <li>On the main computer, click <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download StockBolt</a> (also on our <a href="./">website</a>). It always gives you the newest version. The file (its name starts with <strong>StockBoltSetup</strong>, about 120 MB) goes to your <strong>Downloads</strong> folder.
           <div class="note">If the browser warns that the file "isn't commonly downloaded", choose to keep it. In Microsoft Edge: click <strong>…</strong> next to the warning, then <strong>Keep</strong>, then <strong>Show more</strong> and <strong>Keep anyway</strong>.</div></li>
         <li>Open the downloaded file. If Windows says <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. This is normal for new software.</li>
         <li>Windows asks <em>"Do you want to allow this app to make changes to your device?"</em>: click <strong>Yes</strong>.</li>
@@ -175,7 +175,7 @@
       <table>
         <tr><th>Screen</th><th>What to do</th></tr>
         <tr><td>Welcome</td><td>Keep <strong>English</strong>. Choose <strong>Set up a new shop</strong>. (<strong>Restore an existing shop</strong> is only for moving to a new computer from a backup.)</td></tr>
-        <tr><td>Licence</td><td>Keep <strong>Start the free 10-day trial</strong> selected. During the trial everything works, and receipts are marked TRIAL. You buy the licence later from inside StockBolt.</td></tr>
+        <tr><td>Licence</td><td>Keep <strong>Start the free 10-day trial</strong> selected. Everything works during the trial, and receipts print normally. You buy the licence later from inside StockBolt.</td></tr>
         <tr><td>Business identity</td><td>Type the <strong>Trading name</strong> exactly as customers know it: it prints on every receipt. Add the address, city, phone(s) and email. Tick <strong>This business is registered for VAT</strong> only if it is, then add the TIN and VAT registration number. Add your logo with <strong>Choose logo…</strong> if you have one (a clear photo works).</td></tr>
         <tr><td>Currencies</td><td><strong>Base reporting currency</strong>: USD (all reports total in it). Under <strong>Currencies you accept</strong>, tick the ones you take (usually USD and ZiG) and type <strong>today's rate</strong> for each, for example 27.00 for USD 1 = ZiG 27.00.</td></tr>
         <tr><td>Tax</td><td>Only if you ticked VAT. Type the standard VAT rate (confirm it with ZIMRA). Keep <strong>My selling prices already include VAT</strong> ticked if your shelf prices include it, as most shops' do.</td></tr>
@@ -326,8 +326,6 @@
       var exe = rel.assets.filter(function (a) { return /^StockBoltSetup-.*\.exe$/i.test(a.name); })[0];
       if (!exe) return;
       links.forEach(function (a) { a.href = exe.browser_download_url; a.setAttribute("download", exe.name); });
-      var v = String(rel.tag_name || "").replace(/^v/, "");
-      document.querySelectorAll("[data-version]").forEach(function (s) { s.textContent = v; });
     })
     .catch(function () {});
 })();
