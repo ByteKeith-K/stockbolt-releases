@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockBolt For Grocery Shops — point of sale, stock and accounts</title>
+<meta name="description" content="StockBolt runs a grocery shop's counter, stock and books on one Windows computer. Quick keys for bread and loose goods, scale labels for meat and vegetables, expiry dates on the shelf. Sell in USD, ZiG, Rand or Pula, keep stock you can trust, close every shift with a till that adds up. Works without internet. Try it free for 10 days.">
+<meta property="og:title" content="StockBolt For Grocery Shops — sales, stock and books in one place">
+<meta property="og:description" content="Point of sale, stock and accounts on one Windows computer. USD, ZiG, Rand and Pula. Works offline. 10 days free, then USD 100 once.">
+<meta property="og:image" content="assets/grocery-pos.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0B2540; --deep: #0F5FAE; --blue: #1677D2; --sky: #4FB3F6; --mist: #E3F2FD;
+    --pale: #F3F8FD; --ink: #1B2633; --muted: #5B6B7C; --rule: #D5E1EC; --white: #FFFFFF;
+    --head: "Chakra Petch", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 16px/1.6 var(--body); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); color: var(--night); line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  h3 { font-size: 19px; font-weight: 600; }
+  .eyebrow { font: 600 13px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .lede { color: var(--muted); max-width: 640px; margin: 12px 0 0; }
+
+  /* top bar */
+  header.top { border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font: 700 20px/1 var(--head); color: var(--night); letter-spacing: .02em; }
+  .brand small { display: block; font: 600 11px/1.3 var(--body); letter-spacing: .03em; color: var(--blue); margin-top: 2px; }
+  nav a { color: var(--ink); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--blue); }
+  .btn { display: inline-block; font: 600 15px/1 var(--body); padding: 13px 20px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--blue); }
+  .btn.solid { background: var(--blue); color: var(--white); }
+  .btn.solid:hover { background: var(--deep); border-color: var(--deep); }
+  .btn.line { color: var(--blue); background: var(--white); }
+  .btn.line:hover { background: var(--mist); }
+  nav .btn { margin-left: 22px; padding: 10px 16px; }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 58px); max-width: 860px; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.sub { font-size: 19px; max-width: 640px; margin: 18px 0 28px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero .note { font-size: 14px; color: var(--muted); margin-left: 6px; }
+  .frame { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(11,37,64,.35); background: var(--white); }
+  .hero .frame { margin-top: 44px; }
+  figcaption { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  /* sections */
+  section { padding: 64px 0; }
+  section.tint { background: var(--pale); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+  .three .item::before { content: ""; display: block; width: 32px; height: 4px; background: var(--sky); margin-bottom: 14px; }
+  .three p { margin: 8px 0 0; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 26px; margin-top: 36px; align-items: start; }
+  .gallery figure { margin: 0; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 32px; margin-top: 34px; }
+  .features h3 { font-size: 17px; color: var(--deep); }
+  .features p { margin: 4px 0 0; font-size: 15px; }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-top: 36px; }
+  ul.ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+  ul.ticks li { position: relative; padding-left: 20px; margin: 10px 0; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; background: var(--sky); }
+  .card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 28px; }
+  .price { background: var(--night); color: var(--white); border: 0; }
+  .price .label { color: var(--mist); font-size: 15px; }
+  .price .amount { font: 700 56px/1 var(--head); margin: 10px 0 4px; }
+  .price .amount small { font: 500 20px var(--head); color: var(--sky); margin-left: 6px; }
+  .price ul { list-style: none; padding: 0; margin: 18px 0 24px; }
+  .price li { padding: 6px 0 6px 22px; position: relative; color: #DDE8F3; }
+  .price li::before { content: "+"; position: absolute; left: 0; color: var(--sky); font-weight: 600; }
+  .price .fine { font-size: 13px; color: #9FB4C8; margin: 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; counter-reset: step; }
+  .steps div { counter-increment: step; position: relative; padding-left: 44px; }
+  .steps div::before { content: counter(step); position: absolute; left: 0; top: -6px; font: 700 34px/1 var(--head); color: var(--blue); }
+  details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details summary::after { content: "+"; color: var(--blue); font: 600 20px/1 var(--head); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+  .faq { max-width: 820px; margin-top: 24px; }
+  .download { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; margin-top: 30px; }
+  .download table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .download td { padding: 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .download td:first-child { color: var(--muted); width: 24%; padding-right: 12px; }
+  .download td { padding-right: 12px; }
+  .specs th { text-align: left; font: 600 14px var(--head); color: var(--deep); padding: 0 12px 8px 0; border-bottom: 2px solid var(--sky); }
+  .files a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; margin-bottom: 10px; color: var(--ink); }
+  .files a strong { display: block; color: var(--blue); font-family: var(--head); font-size: 17px; }
+  .files a:hover { border-color: var(--blue); }
+  .nextbar { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; background: var(--night); color: var(--white); border-radius: 12px; padding: 16px 18px; display: none; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 16px 40px -12px rgba(11,37,64,.5); z-index: 20; }
+  .nextbar.show { display: flex; flex-wrap: wrap; }
+  .nextbar p { margin: 0; font-size: 15px; }
+  .nextbar .btn { border-color: var(--sky); background: var(--sky); color: var(--night); }
+  .nextbar button.close { background: none; border: 0; color: #9FB4C8; font-size: 22px; cursor: pointer; line-height: 1; }
+  footer { background: var(--night); color: #C9D7E6; padding: 44px 0 30px; font-size: 15px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  footer h3 { color: var(--white); font-size: 16px; margin-bottom: 10px; }
+  footer a { color: var(--white); }
+  footer .legal { border-top: 1px solid #1E3A58; margin-top: 30px; padding-top: 18px; font-size: 13px; color: #8FA6BD; }
+
+  @media (max-width: 860px) {
+    nav a:not(.btn) { display: none; }
+    .three, .features, .steps, .split, .gallery, .download, footer .cols { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt=""><span>STOCKBOLT<small>For Grocery Shops</small></span></a>
+    <nav>
+      <a href="#why">Why StockBolt</a>
+      <a href="#tour">Tour</a>
+      <a href="#features">Features</a>
+      <a href="#price">Price</a>
+      <a href="#questions">Questions</a>
+      <a href="grocery-setup.html">Setup guide</a>
+      <a class="btn solid" href="#download">Free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Point of sale · Stock · Accounts — for grocery shops</div>
+      <h1>Sales, stock and books.<br>All in one place.<br><em>Easy, secure and offline.</em></h1>
+      <p class="sub">StockBolt runs your grocery shop's counter, stock and accounts on one Windows computer: quick keys for bread and loose goods, scale labels for meat and vegetables, and a warning before stock passes its expiry date. Simple for your staff, safe for your records, and it keeps working when the internet doesn't.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download the free trial</a>
+        <a class="btn line" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20I%27d%20like%20to%20know%20more.">WhatsApp us</a>
+        <a class="btn line" href="mailto:stockboltzim@gmail.com?subject=StockBolt%20enquiry">Email us</a>
+        <span class="note">10 days free · no card · works without internet</span>
+      </div>
+      <figure style="margin:0">
+        <div class="frame"><img src="assets/grocery-pos.png" alt="StockBolt's counter screen with quick keys for bread, tomatoes, potatoes and eggs, and bread, milk, tomatoes, beef mince by weight, maize meal and sugar in the cart, total USD 25.56 or ZiG 693.95" width="1440" height="900"></div>
+        <figcaption>The counter screen: tap a quick key, scan a barcode or a scale label, and the customer can pay in USD or ZiG. The ZiG amount is shown at today's rate.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="eyebrow">Why StockBolt</div>
+      <h2>Not just another stock tracking program</h2>
+      <p class="lede">Most small grocery shops juggle an exercise book, a calculator and a spreadsheet. StockBolt puts the whole shop in one simple program, keeps your records safe, and works with or without the internet.</p>
+      <div class="three">
+        <div class="item">
+          <h3>Your whole shop in one place</h3>
+          <p>Sales, stock, deliveries, customer accounts, supplier bills, expenses and staff, with 34 reports. The dashboard shows today's sales, profit and stock value the moment you sign in.</p>
+        </div>
+        <div class="item">
+          <h3>Easy for everyone</h3>
+          <p>Clear screens in plain English, a setup guide that shows every step, and each person signs in as themselves and sees only what their job needs. A second till or an office PC can join it, with no internet needed.</p>
+        </div>
+        <div class="item">
+          <h3>Works without internet</h3>
+          <p>Sell, count and report when the network is down or the data runs out. Internet is only for the download and updates.</p>
+        </div>
+        <div class="item">
+          <h3>Your records stay safe</h3>
+          <p>Everything stays on your own computer, not on someone else's server. Locked (encrypted) backups run every day, with a copy on a USB stick, and the owner holds a recovery key.</p>
+        </div>
+        <div class="item">
+          <h3>Made for Zimbabwe</h3>
+          <p>USD, ZiG, Rand and Pula; cash, EcoCash, OneMoney, InnBucks, swipe or account, even mixed in one sale, at the rate you set each morning. Sold by the piece, the pack or the kilogram, with expiry dates and credit customers.</p>
+        </div>
+        <div class="item">
+          <h3>Figures you can trust</h3>
+          <p>Every sale and stock movement is recorded, cash-ups show over or short and why, and yesterday's records can't be changed. You always know where the shop stands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="tour">
+    <div class="wrap">
+      <div class="eyebrow">A look inside</div>
+      <h2>Real screens from a demo shop</h2>
+      <p class="lede">No mock-ups: these are StockBolt's own screens, with a fictional shop's stock and two weeks of sales.</p>
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="assets/grocery-dashboard.png" alt="The owner's dashboard: sales today USD 125.10, sales this month, gross profit, stock value USD 1,550.45" loading="lazy" width="1440" height="900"></div>
+          <figcaption>The owner's dashboard: today's sales, the month, profit, stock value, and what needs attention.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/grocery-sales.png" alt="Today's sales with the cashier, payment method, total and change given" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Every sale, who made it, how it was paid and the change given.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/grocery-inventory.png" alt="The product list: bread, milk, eggs, meat and vegetables by the kilogram, with categories, prices and stock on hand" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Products with their category, price and what's on the shelf.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/grocery-cash.png" alt="How the cash adds up: float, cash received for sales, change given, expected in the drawer, in USD and ZiG" loading="lazy"></div>
+          <figcaption>How the cash adds up, in USD and ZiG, before the cashier closes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">What's inside</div>
+      <h2>Everything a grocery shop runs on</h2>
+      <div class="features">
+        <div><h3>Point of sale</h3><p>Barcodes, quick keys for bread and loose goods, scale labels for meat and vegetables, receipts on 80 mm, A4 or PDF.</p></div>
+        <div><h3>Till and cash-ups</h3><p>Floats, drops, payouts, blind counts, X and Z reports, closing and reopening the day.</p></div>
+        <div><h3>Stock and expiry dates</h3><p>Expiry dates from each delivery, a warning before stock expires, write-offs by reason (expired, spoiled), stocktakes and shelf labels.</p></div>
+        <div><h3>Purchasing</h3><p>Orders, deliveries with batch numbers, expiry dates and the supplier's bill, and returns.</p></div>
+        <div><h3>Customers on account</h3><p>Credit limits, statements, and who owes what since when.</p></div>
+        <div><h3>Suppliers</h3><p>Bills, payments at each bill's own rate, and what you owe.</p></div>
+        <div><h3>Accounts</h3><p>The books kept for you: expenses, cash and bank, profit and loss.</p></div>
+        <div><h3>Staff</h3><p>Staff register, salary runs and advances.</p></div>
+        <div><h3>34 reports</h3><p>Sales, stock, profit, expiry dates, losses by reason, slow movers and more, each to Excel or PDF.</p></div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h3>Made for how shops really work</h3>
+          <ul class="ticks">
+            <li><strong>No internet needed.</strong> Your records stay on your own computer.</li>
+            <li><strong>USD, ZiG, Rand and Pula</strong> side by side, at the rates you set each morning. Add another currency or payment method any time.</li>
+            <li><strong>Each person signs in as themselves.</strong> Managers approve with a PIN, at the till or from another computer, and everything is on record.</li>
+            <li><strong>A second till or an office PC</strong> joins the same records through a local connection: a cable, a Wi-Fi router or even a phone hotspot. No internet or data needed.</li>
+            <li><strong>Locked backups</strong> every day, with a copy on a USB stick.</li>
+            <li><strong>Your shop's name and logo</strong> on every screen and receipt.</li>
+            <li><strong>Free updates</strong> that keep everything you've entered.</li>
+          </ul>
+        </div>
+        <div class="card price" id="price">
+          <div class="label">One licence per shop</div>
+          <div class="amount">USD 100<small>once</small></div>
+          <ul>
+            <li>All features, on all the shop's computers</li>
+            <li>A step-by-step setup guide</li>
+            <li>Free updates included</li>
+            <li>12 months of support by email, phone and WhatsApp</li>
+          </ul>
+          <a class="btn solid" style="border-color:var(--sky);background:var(--sky);color:var(--night)" href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Start the 10-day trial</a>
+          <p class="fine" style="margin-top:14px">No monthly fees. Pay once you've tried it in your own shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="eyebrow">Getting started</div>
+      <h2>Up and selling in about an hour</h2>
+      <div class="steps">
+        <div><h3>Download it</h3><p>Click <a href="#download">Download the free trial</a> on the computer at your counter.</p></div>
+        <div><h3>Follow the guide</h3><p>Our <a href="grocery-setup.html">setup guide</a> takes you from install to your first sale. Unsure of a step? Call us.</p></div>
+        <div><h3>Try, then buy</h3><p>Sell for 10 days free. If it works for you, buy the licence on WhatsApp in a minute.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-color:var(--sky);background:var(--mist)">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Also from StockBolt</div>
+          <h3 style="font-size:22px">StockBolt For Hardware Shops · coming soon: StockBolt For Tuck Shops</h3>
+          <p style="margin:6px 0 0;max-width:640px">Run a hardware shop as well? StockBolt For Hardware Shops has pack sizes and landed costs for building materials. StockBolt For Tuck Shops, on an Android phone, is next: send us a WhatsApp message to hear first.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line" href="./">For Hardware Shops</a><a class="btn line" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20please%20tell%20me%20when%20StockBolt%20For%20Tuck%20Shops%20is%20ready.">Tell me about Tuck Shops</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="eyebrow">Questions</div>
+      <h2>Straight answers</h2>
+      <div class="faq">
+        <details><summary>Does it need the internet?</summary><p>No. StockBolt works fully offline. Internet is only used to download it, check for updates and send us a WhatsApp message.</p></details>
+        <details><summary>Which currencies and payments does it take?</summary><p>USD, ZiG, South African Rand and Botswana Pula out of the box, plus EcoCash, OneMoney, InnBucks, card swipe, bank transfer, customer accounts and customer credit. You choose which ones your shop uses, and can add another currency or method any time.</p></details>
+        <details><summary>What computer do I need?</summary><p>A Windows 10 or 11 computer (64-bit) with at least 4 GB of memory, the kind most shops already have. 8 GB and an SSD make it quicker. The full list is under <a href="#download">Download</a>. A receipt printer and cash drawer are optional.</p></details>
+        <details><summary>Can I use it on more than one computer?</summary><p>Yes. One licence covers the shop: a second till or an office PC connects to the main computer and works on the same records. The computers only need to reach each other, by a cable, a Wi-Fi router or a phone hotspot; no internet or data is needed.</p></details>
+        <details><summary>Where are my records kept? Who can see them?</summary><p>On your own computer, encrypted in the backups. StockBolt does not send your sales, stock or customers to anyone, including us.</p></details>
+        <details><summary>What happens after the 10-day trial?</summary><p>Nothing is lost. StockBolt keeps every record and still lets you view, print, export and back up, but it stops selling until you enter a licence key. Buying takes one WhatsApp message from inside StockBolt.</p></details>
+        <details><summary>Does it work with my weighing scale?</summary><p>Yes, if your scale prints barcode labels. Give each weighed product a scale code (the same number as on the scale), choose in Settings → Till whether the label carries the weight or the price, and the cashier scans the label like any barcode. A scale joined to the computer by a cable isn't supported yet.</p></details>
+        <details><summary>How does it warn me about expiry dates?</summary><p>Type the expiry date when a delivery comes in. StockBolt works out which deliveries are still on the shelf (the oldest sells first), warns the manager a set number of days before they expire (14 by default), lists them in the Expiry dates report, and warns the cashier if an item on the till may already be past its date. Write expired stock off with the reason Expired and see what it cost you in Losses by reason.</p></details>
+        <details><summary>Does StockBolt send invoices to ZIMRA?</summary><p>Not yet: ZIMRA fiscalisation is our next big update. Until then StockBolt suits shops that are not VAT-registered, or shops that issue their tax invoices with a separate fiscal device.</p></details>
+        <details><summary>Who installs it? Do you come to the shop?</summary><p>You install it yourself: download it, then follow our <a href="grocery-setup.html">setup guide</a>, which shows every screen in order and takes about an hour. If you're unsure of any step, call us, send a WhatsApp message or email us, and we'll talk you through it, wherever you are in Zimbabwe.</p></details>
+        <details><summary>When can I reach you?</summary><p>Call or WhatsApp +263 78 666 9349 or +263 77 945 6412, or email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a>. Monday to Friday 08:00 – 17:00; Saturday and Sunday 08:00 – 13:00. Outside those hours, send a WhatsApp message or an email with a photo of the screen, and we'll reply as soon as we're back. Support is included for the first 12 months, and updates are free.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="download">
+    <div class="wrap">
+      <div class="eyebrow">Download</div>
+      <h2>Try StockBolt For Grocery Shops free for 10 days</h2>
+      <div class="download">
+        <div>
+          <h3 style="margin-bottom:10px">What your computer needs</h3>
+          <table class="specs">
+            <tr><th></th><th>Minimum</th><th>Recommended</th></tr>
+            <tr><td>Windows</td><td>Windows 10, 64-bit</td><td>Windows 11, 64-bit</td></tr>
+            <tr><td>Processor</td><td>Dual-core 64-bit, 2 GHz (Intel Celeron / Pentium, 2015 or newer)</td><td>Intel Core i3 (8th generation) or AMD Ryzen 3, or better</td></tr>
+            <tr><td>Memory (RAM)</td><td>4 GB</td><td>8 GB</td></tr>
+            <tr><td>Free disk space</td><td>2 GB</td><td>10 GB on an SSD (room for years of records and daily backups)</td></tr>
+            <tr><td>Screen</td><td>1280 × 720</td><td>1366 × 768 or Full HD</td></tr>
+            <tr><td>Backups</td><td>A USB stick</td><td>A USB stick kept away from the shop</td></tr>
+            <tr><td>Extra till or office PC</td><td>Same as above, connected to the main computer (cable, Wi-Fi router or phone hotspot; no internet needed)</td><td>A cable or a router to the main computer</td></tr>
+          </table>
+          <p style="font-size:14px;color:var(--muted);margin:12px 0 0">Optional: an 80 mm receipt printer with a Windows driver, a USB barcode scanner, and a cash drawer that opens from the printer. Internet is needed only for the download and updates.</p>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Installing: follow the <a href="grocery-setup.html">setup guide</a>, step by step. If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+        </div>
+        <div class="files">
+          <a href="grocery-setup.html" style="border-color:var(--sky);background:var(--mist)"><strong>Setup guide: read this first</strong>Install, set up your shop and make your first sale, step by step</a>
+          <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download><strong>StockBolt For Grocery Shops installer</strong><span data-download-info>The newest version, about 120 MB</span></a>
+          <a href="assets/StockBolt-Grocery-Product-Sheet.pdf"><strong>Product sheet (PDF)</strong>Two pages to print or share</a>
+          <a href="assets/StockBolt-Master-Services-Agreement.pdf"><strong>Terms (PDF)</strong>Our Master Services Agreement</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#"><img src="assets/logo.png" alt=""><span style="color:#fff">STOCKBOLT<small style="color:#9fd3fb">For Grocery Shops</small></span></a>
+        <p style="margin-top:12px">Point of sale, stock and accounts for grocery shops. Made in Zimbabwe by ByteK &amp; da Ancient Ways.</p>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        Email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a><br>
+        Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a><br>
+        Call or WhatsApp <a href="tel:+263779456412">+263 77 945 6412</a><br>
+        <span style="font-size:13px;color:#8FA6BD">Mon–Fri 08:00–17:00 · Sat–Sun 08:00–13:00</span>
+      </div>
+      <div>
+        <h3>Get it</h3>
+        <a href="https://github.com/ByteKeith-K/stockbolt-releases/releases/latest" data-download>Download</a><br>
+        <a href="assets/StockBolt-Grocery-Product-Sheet.pdf">Product sheet</a><br>
+        <a href="./">StockBolt For Hardware Shops</a><br>
+        <a href="assets/StockBolt-Master-Services-Agreement.pdf">Terms</a>
+      </div>
+    </div>
+    <div class="legal">© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). All rights reserved. Screenshots show a fictional demo shop.</div>
+  </div>
+</footer>
+<div class="nextbar" id="nextbar" role="status">
+  <p><strong>Your download has started.</strong><br>Next: follow the setup guide, step by step.</p>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn" href="grocery-setup.html">Open the setup guide</a><button class="close" aria-label="Close" onclick="this.closest('.nextbar').classList.remove('show')">×</button></div>
+</div>
+<script>
+/* "Download" starts the newest installer at once. The installer's name carries its version
+   (StockBoltGrocerySetup-<version>.exe), so we ask GitHub which release is newest when the page opens.
+   If GitHub can't be reached, the links still open the releases page. */
+(function () {
+  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases/latest";
+  var links = document.querySelectorAll("[data-download]");
+  var setup = null;
+  var ready = fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return null;
+      var exe = rel.assets.filter(function (a) { return /^StockBoltGrocerySetup-.*\.exe$/i.test(a.name); })[0];
+      if (!exe) return null;
+      setup = exe.browser_download_url;
+      var size = Math.round(exe.size / 1048576);
+      var version = String(rel.tag_name || "").replace(/^v/, "");
+      links.forEach(function (a) { a.href = setup; a.setAttribute("download", exe.name); });
+      var info = document.querySelector("[data-download-info]");
+      if (info) info.textContent = "Version " + version + ", " + size + " MB, starts downloading at once";
+      return setup;
+    })
+    .catch(function () { return null; });
+  var hideTimer = null;
+  function showNext() {
+    var bar = document.getElementById("nextbar");
+    if (!bar) return;
+    bar.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { bar.classList.remove("show"); }, 12000);  /* closes itself */
+  }
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      showNext();
+      if (setup) return; /* the link already points at the installer */
+      e.preventDefault();
+      var fallback = a.getAttribute("href");
+      ready.then(function (url) { window.location.href = url || fallback; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
