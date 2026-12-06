@@ -320,11 +320,15 @@
 <script>
 (function () {
   var links = document.querySelectorAll("[data-download]");
-  fetch("https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases/latest")
+  fetch("https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases?per_page=30")
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rel) {
-      if (!rel || !rel.assets) return;
-      var exe = rel.assets.filter(function (a) { return /^StockBoltGrocerySetup-.*\.exe$/i.test(a.name); })[0];
+    .then(function (list) {
+      var exe = null;
+      (list || []).some(function (r) {  /* the newest release with THIS edition's installer */
+        if (r.draft || r.prerelease) return false;
+        exe = (r.assets || []).filter(function (a) { return /^StockBoltGrocerySetup-.*\.exe$/i.test(a.name); })[0];
+        return !!exe;
+      });
       if (!exe) return;
       links.forEach(function (a) { a.href = exe.browser_download_url; a.setAttribute("download", exe.name); });
     })

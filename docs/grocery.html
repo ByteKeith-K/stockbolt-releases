@@ -366,17 +366,23 @@
 </div>
 <script>
 /* "Download" starts the newest installer at once. The installer's name carries its version
-   (StockBoltGrocerySetup-<version>.exe), so we ask GitHub which release is newest when the page opens.
-   If GitHub can't be reached, the links still open the releases page. */
+   (StockBoltGrocerySetup-<version>.exe), so we ask GitHub for the newest release that has THIS
+   edition's installer (a release may carry only the other edition). If GitHub can't be
+   reached, the links still open the releases page. */
 (function () {
-  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases/latest";
+  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-releases/releases?per_page=30";
   var links = document.querySelectorAll("[data-download]");
   var setup = null;
   var ready = fetch(API, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rel) {
-      if (!rel || !rel.assets) return null;
-      var exe = rel.assets.filter(function (a) { return /^StockBoltGrocerySetup-.*\.exe$/i.test(a.name); })[0];
+    .then(function (list) {
+      var rel = null, exe = null;
+      (list || []).some(function (r) {
+        if (r.draft || r.prerelease) return false;
+        exe = (r.assets || []).filter(function (a) { return /^StockBoltGrocerySetup-.*\.exe$/i.test(a.name); })[0];
+        rel = r;
+        return !!exe;
+      });
       if (!exe) return null;
       setup = exe.browser_download_url;
       var size = Math.round(exe.size / 1048576);
