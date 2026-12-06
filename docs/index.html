@@ -165,7 +165,7 @@
         </div>
         <div class="item">
           <h3>Easy for everyone</h3>
-          <p>Clear screens in plain English, a setup guide that shows every step, and each person signs in as themselves and sees only what their job needs. A second till or an office PC can join over your Wi-Fi.</p>
+          <p>Clear screens in plain English, a setup guide that shows every step, and each person signs in as themselves and sees only what their job needs. A second till or an office PC can join it, with no internet needed.</p>
         </div>
         <div class="item">
           <h3>Works without internet</h3>
@@ -236,7 +236,7 @@
             <li><strong>No internet needed.</strong> Your records stay on your own computer.</li>
             <li><strong>USD, ZiG, Rand and Pula</strong> side by side, at the rates you set each morning. Add another currency or payment method any time.</li>
             <li><strong>Each person signs in as themselves.</strong> Managers approve with a PIN, at the till or from another computer, and everything is on record.</li>
-            <li><strong>A second till or an office PC</strong> joins the same records over your shop's Wi-Fi.</li>
+            <li><strong>A second till or an office PC</strong> joins the same records through a local connection: a cable, a Wi-Fi router or even a phone hotspot. No internet or data needed.</li>
             <li><strong>Locked backups</strong> every day, with a copy on a USB stick.</li>
             <li><strong>Your shop's name and logo</strong> on every screen and receipt.</li>
             <li><strong>Free updates</strong> that keep everything you've entered.</li>
@@ -291,7 +291,7 @@
         <details><summary>Does it need the internet?</summary><p>No. StockBolt works fully offline. Internet is only used to download it, check for updates and send us a WhatsApp message.</p></details>
         <details><summary>Which currencies and payments does it take?</summary><p>USD, ZiG, South African Rand and Botswana Pula out of the box, plus EcoCash, OneMoney, InnBucks, card swipe, bank transfer, customer accounts and customer credit. You choose which ones your shop uses, and can add another currency or method any time.</p></details>
         <details><summary>What computer do I need?</summary><p>A Windows 10 or 11 computer (64-bit) with at least 4 GB of memory, the kind most shops already have. 8 GB and an SSD make it quicker. The full list is under <a href="#download">Download</a>. A receipt printer and cash drawer are optional.</p></details>
-        <details><summary>Can I use it on more than one computer?</summary><p>Yes. One licence covers the shop: a second till or an office PC joins the main computer over your shop's network and works on the same records.</p></details>
+        <details><summary>Can I use it on more than one computer?</summary><p>Yes. One licence covers the shop: a second till or an office PC connects to the main computer and works on the same records. The computers only need to reach each other, by a cable, a Wi-Fi router or a phone hotspot; no internet or data is needed.</p></details>
         <details><summary>Where are my records kept? Who can see them?</summary><p>On your own computer, encrypted in the backups. StockBolt does not send your sales, stock or customers to anyone, including us.</p></details>
         <details><summary>What happens after the 10-day trial?</summary><p>Nothing is lost. StockBolt keeps every record and still lets you view, print, export and back up, but it stops selling until you enter a licence key. Buying takes one WhatsApp message from inside StockBolt.</p></details>
         <details><summary>Does StockBolt send invoices to ZIMRA?</summary><p>Not yet: ZIMRA fiscalisation is our next big update. Until then StockBolt suits shops that are not VAT-registered, or shops that issue their tax invoices with a separate fiscal device.</p></details>
@@ -316,7 +316,7 @@
             <tr><td>Free disk space</td><td>2 GB</td><td>10 GB on an SSD (room for years of records and daily backups)</td></tr>
             <tr><td>Screen</td><td>1280 × 720</td><td>1366 × 768 or Full HD</td></tr>
             <tr><td>Backups</td><td>A USB stick</td><td>A USB stick kept away from the shop</td></tr>
-            <tr><td>Extra till or office PC</td><td>Same as above, on the shop's network</td><td>A cable or a good Wi-Fi router to the main PC</td></tr>
+            <tr><td>Extra till or office PC</td><td>Same as above, connected to the main computer (cable, Wi-Fi router or phone hotspot; no internet needed)</td><td>A cable or a router to the main computer</td></tr>
           </table>
           <p style="font-size:14px;color:var(--muted);margin:12px 0 0">Optional: an 80 mm receipt printer with a Windows driver, a USB barcode scanner, and a cash drawer that opens from the printer. Internet is needed only for the download and updates.</p>
           <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Installing: follow the <a href="setup.html">setup guide</a>, step by step. If Windows says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
@@ -383,9 +383,13 @@
       return setup;
     })
     .catch(function () { return null; });
+  var hideTimer = null;
   function showNext() {
     var bar = document.getElementById("nextbar");
-    if (bar) bar.classList.add("show");
+    if (!bar) return;
+    bar.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { bar.classList.remove("show"); }, 12000);  /* closes itself */
   }
   links.forEach(function (a) {
     a.addEventListener("click", function (e) {
