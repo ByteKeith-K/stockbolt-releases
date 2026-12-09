@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide — StockBolt For Tuck Shops · Setting up StockBolt For Hardware Shops — step-by-step guide</title>
+<meta name="description" content="Set up StockBolt For Tuck Shops on an Android phone in about half an hour: download, install, the setup wizard, products, your first sale, the owner's phone and backups. Stuck? Call or WhatsApp us.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0B2540; --deep: #0F5FAE; --blue: #1677D2; --sky: #4FB3F6; --mist: #E3F2FD;
+    --pale: #F3F8FD; --ink: #1B2633; --muted: #5B6B7C; --rule: #D5E1EC; --white: #FFFFFF;
+    --warn: #FFF6E5; --warn-line: #F0A92E;
+    --head: "Chakra Petch", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 16px/1.65 var(--body); }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--head); color: var(--night); line-height: 1.2; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); margin: 0 0 12px; }
+  h2 { font-size: 27px; margin: 0 0 14px; padding-top: 12px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  header.top { border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--white); z-index: 5; }
+  header.top .bar { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  .brand span { font: 700 19px/1 var(--head); color: var(--night); }
+  .brand small { display: block; font: 600 11px/1.3 var(--body); letter-spacing: .03em; color: var(--blue); margin-top: 2px; }
+  .btn { display: inline-block; font: 600 15px/1 var(--body); padding: 11px 16px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--blue); background: var(--white); color: var(--blue); cursor: pointer; }
+  .btn.solid { background: var(--blue); color: var(--white); }
+  .layout { max-width: 1120px; margin: 0 auto; padding: 36px 20px 60px; display: grid; grid-template-columns: 250px 1fr; gap: 44px; }
+  nav.toc { position: sticky; top: 84px; align-self: start; font-size: 14.5px; }
+  nav.toc .label { font: 600 12px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  nav.toc a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0 5px 12px; border-left: 2px solid var(--rule); }
+  nav.toc a:hover { color: var(--blue); border-left-color: var(--sky); }
+  main { min-width: 0; max-width: 780px; }
+  section { padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+  .help { background: var(--night); color: #DDE8F3; border-radius: 12px; padding: 22px 24px; margin: 0 0 30px; }
+  .help h2 { color: var(--white); font-size: 21px; padding: 0; margin: 0 0 8px; }
+  .help p { margin: 6px 0; }
+  .help a { color: var(--white); font-weight: 600; }
+  .help .hours { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 12px 0 4px; }
+  .help .hours b { color: var(--sky); font-weight: 600; }
+  .help .after { font-size: 14px; color: #9FB4C8; }
+  .print-only { display: none; }
+  .note { background: var(--mist); border-left: 4px solid var(--sky); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .warn { background: var(--warn); border-left: 4px solid var(--warn-line); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .stuck { font-size: 15px; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 10px; margin-top: 18px; }
+  ol, ul { padding-left: 24px; }
+  li { margin: 6px 0; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { position: relative; padding-left: 30px; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 2px solid var(--blue); border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0 6px; }
+  th { text-align: left; font: 600 14px var(--head); color: var(--deep); border-bottom: 2px solid var(--sky); padding: 8px 10px 8px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .screen { font-weight: 600; color: var(--night); }
+  .ui { font-weight: 600; }
+  kbd { font: 600 13px var(--body); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; background: var(--pale); }
+  .step-tag { display: inline-block; font: 600 13px/1 var(--head); color: var(--white); background: var(--blue); border-radius: 4px; padding: 5px 8px; margin-right: 8px; vertical-align: 3px; }
+  footer { background: var(--night); color: #9FB4C8; font-size: 14px; padding: 26px 20px; text-align: center; }
+  footer a { color: var(--white); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 10px; }
+    nav.toc { position: static; }
+    td:first-child { white-space: normal; }
+    table, tbody, tr, td, th { font-size: 14.5px; }
+  }
+  @media print {
+    header.top, nav.toc, .no-print, footer { display: none !important; }
+    .layout { display: block; padding: 0; }
+    body { font-size: 12.5px; }
+    .help { background: none; color: var(--ink); border: 2px solid var(--night); }
+    .help h2, .help a, .help .hours b { color: var(--night); }
+    .help .after { color: var(--muted); }
+    .print-only { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 16px var(--head); color: var(--night); }
+    .print-only img { width: 22px; height: 22px; }
+    section { break-inside: auto; }
+    h2 { break-after: avoid; }
+    table, .note, .warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="tuckshop.html"><img src="assets/logo.png" alt=""><span>STOCKBOLT<small>For Tuck Shops</small></span></a>
+    <div class="no-print" style="display:flex;gap:10px">
+            <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc no-print">
+    <a href="#before">Before you start</a>
+    <a href="#install">1. Install StockBolt</a>
+    <a href="#wizard">2. The setup wizard</a>
+    <a href="#first">3. First steps in the shop</a>
+    <a href="#backups">4. Backups</a>
+    <a href="#owner">5. The owner's phone</a>
+    <a href="#licence">The trial and the licence</a>
+    <a href="#daily">The daily routine</a>
+    <a href="#problems">If something goes wrong</a>
+  </nav>
+
+  <main>
+    <h1>Setting up StockBolt For Tuck Shops</h1>
+    <p class="lede">From the download to your first sale in about half an hour, on an Android phone. Follow the steps in order: every screen named here is exactly what you'll see. You don't need to be technical.</p>
+
+    <div class="help" id="help">
+      <h2>Not sure of a step? Call us.</h2>
+      <p>Don't guess on anything that matters, like your account, the recovery key or the backups. Call us, send a WhatsApp message or email us, and we'll talk you through it.</p>
+      <p>Email: <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a><br>Call or WhatsApp: <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a></p>
+      <div class="hours">
+        <b>Monday to Friday</b><span>08:00 – 17:00</span>
+        <b>Saturday and Sunday</b><span>08:00 – 13:00</span>
+      </div>
+      <p class="after">Outside these hours, send a WhatsApp message or an email with a photo of the screen and the step you're on; we'll reply as soon as we're back.</p>
+    </div>
+
+    <section id="before">
+      <h2>Before you start</h2>
+      <ul class="check">
+        <li>An Android phone with <strong>Android 11 or newer</strong>, at least <strong>2 GB</strong> of memory and about <strong>100 MB</strong> free. This becomes the <strong>shop phone</strong>: it sells and keeps the records.</li>
+        <li>Internet for the download only. StockBolt works without internet afterwards.</li>
+        <li>The shop's name, address and phone number, and today's exchange rate (for example USD 1 = ZiG 26.50).</li>
+        <li>Paper and a pen, for the owner's <strong>recovery key</strong>.</li>
+        <li>Your best sellers with their prices: start with 20 to 50; the rest can come later.</li>
+        <li>Optional: a 58 mm Bluetooth receipt printer, switched on and paired with the phone in Android's Bluetooth settings.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2><span class="step-tag">STEP 1</span>Install StockBolt</h2>
+      <ol>
+        <li>On the shop phone, open this page and tap <a href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a>, or open the file we sent you on WhatsApp. The file's name starts with <strong>stockbolt-tuckshop</strong>.</li>
+        <li>Open the downloaded file. If Android says installing from this source isn't allowed, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</li>
+        <li>If Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. This is normal for apps that aren't from the Play Store.</li>
+        <li>Open <strong>StockBolt For Tuck Shops</strong> from the phone's apps.</li>
+      </ol>
+      <p class="stuck">Stuck on a step? Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a>, or email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a>.</p>
+    </section>
+
+    <section id="wizard">
+      <h2><span class="step-tag">STEP 2</span>The setup wizard</h2>
+      <p>On the first screen choose <strong>Set up a new shop</strong>, then follow the steps (Back and Next at the bottom). Nothing is saved until <strong>Create my shop</strong>.</p>
+      <ol>
+        <li><strong>Licence:</strong> start the free 10-day trial, or enter your licence key.</li>
+        <li><strong>Business identity:</strong> the shop's name, address, phone numbers and logo, as they go on receipts.</li>
+        <li><strong>Currencies:</strong> USD and ZiG, and today's ZiG rate.</li>
+        <li><strong>Tax:</strong> only if the shop is VAT-registered.</li>
+        <li><strong>Receipts and numbers:</strong> how receipts are numbered and what they say.</li>
+        <li><strong>Your account:</strong> your name, a username, a password and a 4-digit PIN (the PIN unlocks the screen and approves discounts and refunds).</li>
+        <li><strong>Backups:</strong> a backup passphrase of at least 10 characters.</li>
+        <li><strong>The recovery key:</strong> write it on paper and keep it safe, away from the phone. It opens the shop if you forget your password, and your backups if you forget the passphrase.</li>
+      </ol>
+      <p class="stuck">Unsure about the VAT, the currencies or the recovery key? Call us before you tap <strong>Create my shop</strong>.</p>
+    </section>
+
+    <section id="first">
+      <h2><span class="step-tag">STEP 3</span>First steps in the shop</h2>
+      <h3>1. Add your products</h3>
+      <p><strong>Inventory → Add product</strong>: the name, the selling price, and the stock you have now with what you paid for one. Scan the barcode with the camera if it has one. Packs (a crate of 24) are under <strong>More options</strong>.</p>
+      <h3>2. Start the day</h3>
+      <p>Menu → <strong>Cash</strong> → <strong>Start the day</strong>: count the change money in the box.</p>
+      <h3>3. Make a test sale</h3>
+      <p><strong>POS</strong>: tap a product, then <strong>PAY</strong>, choose Cash USD, Cash ZiG or EcoCash, type what the customer gave and <strong>Complete sale</strong>. The change is shown big. Print the receipt, or send it as a picture or PDF.</p>
+      <h3>4. A cashier (optional)</h3>
+      <p>Settings → <strong>Users</strong> → add a cashier with a temporary password. A cashier sells and counts the cash but never sees what the cash should be.</p>
+      <h3>5. A receipt printer (optional)</h3>
+      <p>Pair the printer in Android's Bluetooth settings, then Settings → <strong>Receipts</strong> → choose it and print a test.</p>
+      <h3>6. End the day</h3>
+      <p>Cash → <strong>End the day</strong>: count the money note by note. StockBolt tells the owner if it's over or short.</p>
+    </section>
+
+    <section id="backups">
+      <h2><span class="step-tag">STEP 4</span>Backups</h2>
+      <p>StockBolt makes a locked backup each morning and after each day. Keep one <strong>off the phone</strong>: Settings → <strong>Backup</strong> → <strong>Share backup</strong> to WhatsApp (to yourself), Google Drive or email. StockBolt reminds you if a week passes without one.</p>
+      <p>On a new phone: install StockBolt, choose <strong>Restore an existing shop</strong>, pick the backup file and type the backup passphrase or the recovery key. Then WhatsApp us for your licence on the new phone (free).</p>
+    </section>
+
+    <section id="owner">
+      <h2><span class="step-tag">STEP 5</span>The owner's phone (optional)</h2>
+      <ol>
+        <li>On the shop phone, signed in as the owner: Settings → <strong>Phones</strong> → <strong>Add the owner's phone</strong>. It shows a code.</li>
+        <li>Install StockBolt on your own phone, open it and choose <strong>This is the owner's phone</strong>, then scan the code (or type it). Both phones must be on the same Wi-Fi or one phone's hotspot.</li>
+        <li>Sign in with your own username and password. Your phone now shows the shop and updates whenever the phones are near each other.</li>
+      </ol>
+    </section>
+
+    <section id="licence">
+      <h2>The 10-day trial and buying the licence</h2>
+      <ol>
+        <li>Settings → <strong>Licence</strong> → <strong>Buy on WhatsApp</strong>: it sends us your phone's code.</li>
+        <li>Pay USD 60 (we'll tell you how), and we send your licence key on WhatsApp.</li>
+        <li>Settings → Licence → paste the key. Done: no monthly fees, free updates.</li>
+      </ol>
+      <p>After the trial StockBolt keeps your records and lets you look, report and back up; it only stops selling until the key is entered.</p>
+    </section>
+
+    <section id="daily">
+      <h2>The daily routine</h2>
+      <ol>
+        <li>Morning: set today's ZiG rate, start the day with the change money.</li>
+        <li>Sell. Credit customers buy <strong>On account</strong>; take their payments in Customers.</li>
+        <li>Record expenses (Accounting) and goods received (Purchasing).</li>
+        <li>Evening: end the day (count the cash), share a backup once a week.</li>
+      </ol>
+    </section>
+
+    <section id="problems" style="border-bottom:0">
+      <h2>If something goes wrong</h2>
+      <ul class="check">
+        <li><strong>Forgot the password:</strong> on the sign-in screen tap <strong>Use the recovery key</strong>.</li>
+        <li><strong>The owner's phone doesn't sync:</strong> both phones on the same Wi-Fi or hotspot, StockBolt open on the shop phone; then Sync now.</li>
+        <li><strong>The printer doesn't print:</strong> switch it off and on, check it is paired in Android's Bluetooth settings, then Settings → Receipts → Print a test.</li>
+        <li>Anything else: WhatsApp us a screenshot and the step you're on.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). <a href="tuckshop.html">StockBolt For Tuck Shops</a> · <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a></footer>
+<script>
+/* "Download for Android" starts the newest app at once. The phone apps share one releases
+   repository; we ask GitHub for the newest release that has THIS app's APK (the universal one,
+   stockbolt-tuckshop-<version>.apk). If GitHub can't be reached, the links open the releases
+   page. */
+(function () {
+  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-mobile-releases/releases?per_page=30";
+  var links = document.querySelectorAll("[data-download]");
+  var apk = null;
+  var ready = fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) {
+      var rel = null, file = null;
+      (list || []).some(function (r) {
+        if (r.draft || r.prerelease) return false;
+        file = (r.assets || []).filter(function (a) { return /^stockbolt-tuckshop-[0-9.]+\.apk$/i.test(a.name); })[0];
+        rel = r;
+        return !!file;
+      });
+      if (!file) return null;
+      apk = file.browser_download_url;
+      var size = Math.round(file.size / 1048576);
+      var version = String(rel.tag_name || "").replace(/^v/, "");
+      links.forEach(function (a) { a.href = apk; a.setAttribute("download", file.name); });
+      var info = document.querySelector("[data-download-info]");
+      if (info) info.textContent = "Version " + version + ", " + size + " MB, starts downloading at once";
+      return apk;
+    })
+    .catch(function () { return null; });
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var bar = document.getElementById("nextbar");
+      if (bar) { bar.classList.add("show"); setTimeout(function () { bar.classList.remove("show"); }, 12000); }
+      if (apk) return;
+      e.preventDefault();
+      var fallback = a.getAttribute("href");
+      ready.then(function (url) { window.location.href = url || fallback; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockBolt For Tuck Shops — sales, stock and money on your phone</title>
+<meta name="description" content="StockBolt runs a hardware shop's counter, stock and books on an Android phone. Sell in USD, ZiG, Rand or Pula, keep stock you can trust, close every shift with a till that adds up. Works without internet. Try it free for 10 days.">
+<meta property="og:title" content="StockBolt For Tuck Shops — sales, stock and money on your phone">
+<meta property="og:description" content="Point of sale, stock and accounts on an Android phone. USD, ZiG, Rand and Pula. Works offline. 10 days free, then USD 60 once.">
+<meta property="og:image" content="assets/tuckshop-sell.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0B2540; --deep: #0F5FAE; --blue: #1677D2; --sky: #4FB3F6; --mist: #E3F2FD;
+    --pale: #F3F8FD; --ink: #1B2633; --muted: #5B6B7C; --rule: #D5E1EC; --white: #FFFFFF;
+    --head: "Chakra Petch", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 16px/1.6 var(--body); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); color: var(--night); line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  h3 { font-size: 19px; font-weight: 600; }
+  .eyebrow { font: 600 13px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .lede { color: var(--muted); max-width: 640px; margin: 12px 0 0; }
+
+  /* top bar */
+  header.top { border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font: 700 20px/1 var(--head); color: var(--night); letter-spacing: .02em; }
+  .brand small { display: block; font: 600 11px/1.3 var(--body); letter-spacing: .03em; color: var(--blue); margin-top: 2px; }
+  nav a { color: var(--ink); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--blue); }
+  .btn { display: inline-block; font: 600 15px/1 var(--body); padding: 13px 20px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--blue); }
+  .btn.solid { background: var(--blue); color: var(--white); }
+  .btn.solid:hover { background: var(--deep); border-color: var(--deep); }
+  .btn.line { color: var(--blue); background: var(--white); }
+  .btn.line:hover { background: var(--mist); }
+  nav .btn { margin-left: 22px; padding: 10px 16px; }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 58px); max-width: 860px; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.sub { font-size: 19px; max-width: 640px; margin: 18px 0 28px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero .note { font-size: 14px; color: var(--muted); margin-left: 6px; }
+  .frame { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(11,37,64,.35); background: var(--white); }
+  .hero .frame { margin-top: 44px; }
+  figcaption { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  /* sections */
+  section { padding: 64px 0; }
+  section.tint { background: var(--pale); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+  .three .item::before { content: ""; display: block; width: 32px; height: 4px; background: var(--sky); margin-bottom: 14px; }
+  .three p { margin: 8px 0 0; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 26px; margin-top: 36px; align-items: start; }
+  .gallery figure { margin: 0; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 32px; margin-top: 34px; }
+  .features h3 { font-size: 17px; color: var(--deep); }
+  .features p { margin: 4px 0 0; font-size: 15px; }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-top: 36px; }
+  ul.ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+  ul.ticks li { position: relative; padding-left: 20px; margin: 10px 0; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; background: var(--sky); }
+  .card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 28px; }
+  .price { background: var(--night); color: var(--white); border: 0; }
+  .price .label { color: var(--mist); font-size: 15px; }
+  .price .amount { font: 700 56px/1 var(--head); margin: 10px 0 4px; }
+  .price .amount small { font: 500 20px var(--head); color: var(--sky); margin-left: 6px; }
+  .price ul { list-style: none; padding: 0; margin: 18px 0 24px; }
+  .price li { padding: 6px 0 6px 22px; position: relative; color: #DDE8F3; }
+  .price li::before { content: "+"; position: absolute; left: 0; color: var(--sky); font-weight: 600; }
+  .price .fine { font-size: 13px; color: #9FB4C8; margin: 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; counter-reset: step; }
+  .steps div { counter-increment: step; position: relative; padding-left: 44px; }
+  .steps div::before { content: counter(step); position: absolute; left: 0; top: -6px; font: 700 34px/1 var(--head); color: var(--blue); }
+  details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details summary::after { content: "+"; color: var(--blue); font: 600 20px/1 var(--head); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+  .faq { max-width: 820px; margin-top: 24px; }
+  .download { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; margin-top: 30px; }
+  .download table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .download td { padding: 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .download td:first-child { color: var(--muted); width: 24%; padding-right: 12px; }
+  .download td { padding-right: 12px; }
+  .specs th { text-align: left; font: 600 14px var(--head); color: var(--deep); padding: 0 12px 8px 0; border-bottom: 2px solid var(--sky); }
+  .files a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; margin-bottom: 10px; color: var(--ink); }
+  .files a strong { display: block; color: var(--blue); font-family: var(--head); font-size: 17px; }
+  .files a:hover { border-color: var(--blue); }
+  .nextbar { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; background: var(--night); color: var(--white); border-radius: 12px; padding: 16px 18px; display: none; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 16px 40px -12px rgba(11,37,64,.5); z-index: 20; }
+  .nextbar.show { display: flex; flex-wrap: wrap; }
+  .nextbar p { margin: 0; font-size: 15px; }
+  .nextbar .btn { border-color: var(--sky); background: var(--sky); color: var(--night); }
+  .nextbar button.close { background: none; border: 0; color: #9FB4C8; font-size: 22px; cursor: pointer; line-height: 1; }
+  footer { background: var(--night); color: #C9D7E6; padding: 44px 0 30px; font-size: 15px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  footer h3 { color: var(--white); font-size: 16px; margin-bottom: 10px; }
+  footer a { color: var(--white); }
+  footer .legal { border-top: 1px solid #1E3A58; margin-top: 30px; padding-top: 18px; font-size: 13px; color: #8FA6BD; }
+
+  @media (max-width: 860px) {
+    nav a:not(.btn) { display: none; }
+    .three, .features, .steps, .split, .gallery, .download, footer .cols { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 48px 0; }
+  }
+  /* Phone screenshots: portrait, shown at a phone's size. */
+  .phone { max-width: 300px; margin: 0 auto; border-radius: 26px; overflow: hidden;
+           border: 8px solid #0F2A44; box-shadow: 0 18px 40px rgba(15,42,68,.18); background: #fff; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 26px; }
+  .phones figure { margin: 0; }
+  .phones figcaption { text-align: center; margin-top: 12px; }
+  .hero-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 820px) { .phones, .hero-split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt=""><span>STOCKBOLT<small>For Tuck Shops</small></span></a>
+    <nav>
+      <a href="#why">Why StockBolt</a>
+      <a href="#tour">Tour</a>
+      <a href="#features">Features</a>
+      <a href="#price">Price</a>
+      <a href="#questions">Questions</a>
+      <a href="tuckshop-setup.html">Setup guide</a>
+      <a class="btn solid" href="#download">Free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-split">
+      <div>
+        <div class="eyebrow">Sales · Stock · Money — for tuck shops, on your phone</div>
+        <h1>Your tuck shop<br>in your pocket.<br><em>Easy, secure and offline.</em></h1>
+        <p class="sub">StockBolt runs a tuck shop's sales, stock, credit customers and money on an Android phone: USD, ZiG and EcoCash at today's rate, receipts on WhatsApp or a small Bluetooth printer, and it keeps working when the network and data don't.</p>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a>
+          <a class="btn line" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20I%27d%20like%20to%20know%20more%20about%20StockBolt%20For%20Tuck%20Shops.">WhatsApp us</a>
+          <span class="note">10 days free · no card · works without internet · Android 11 or newer</span>
+        </div>
+      </div>
+      <figure><div class="phone"><img src="assets/tuckshop-sell.png" alt="StockBolt's sell screen with bread, Mazoe, Coke, maputi and airtime; the cart USD 6.00 or ZiG 159.00" loading="lazy" width="1080" height="2400"></div><figcaption>Tap what the customer buys: USD and ZiG side by side, at today's rate.</figcaption></figure>
+    </div>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="eyebrow">Why StockBolt</div>
+      <h2>No more exercise book</h2>
+      <div class="three">
+        <div class="item"><h3>Know what you made</h3><p>Sales and profit today, this week and this month, worked out for you. The day's cash counted against what it should be, note by note.</p></div>
+        <div class="item"><h3>Never lose a debt</h3><p>Customers who buy on credit: what each one owes, since when, and a polite WhatsApp reminder in one tap.</p></div>
+        <div class="item"><h3>Works without data</h3><p>Everything stays on your phone, locked. Internet is only for the download, updates and sharing a backup.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="tour">
+    <div class="wrap">
+      <div class="eyebrow">Tour</div>
+      <h2>Real screens from a demo tuck shop</h2>
+      <div class="phones">
+        <figure><div class="phone"><img src="assets/tuckshop-pay.png" alt="The payment screen: USD 6.00 or ZiG 159.00, cash USD, cash ZiG, EcoCash or on account, change USD 4.00" loading="lazy" width="1080" height="2400"></div><figcaption>Cash USD, cash ZiG, EcoCash or on account. The change is worked out, in USD or ZiG.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/tuckshop-receipt.png" alt="A receipt for bread, Mazoe and Coke, USD 6.00, change USD 4.00" loading="lazy" width="1080" height="2400"></div><figcaption>A receipt to print on a 58 mm Bluetooth printer, or send as a picture or PDF on WhatsApp.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/tuckshop-dashboard.png" alt="The owner's dashboard: today's rate, sales today USD 22.90, profit today, stock running low" loading="lazy" width="1080" height="2400"></div><figcaption>The owner's day at a glance: sales, profit, cash, who owes, what's running low.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/tuckshop-customers.png" alt="Customers on credit with what each owes" loading="lazy" width="1080" height="2400"></div><figcaption>Credit customers: limits, what they owe and since when.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/tuckshop-report.png" alt="Sales by day for the week with profit, total USD 106.30" loading="lazy" width="1080" height="2400"></div><figcaption>16 reports, each shared as a PDF: sales, profit, stock, debts, expenses, the books.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/tuckshop-inventory.png" alt="The product list with prices and stock on hand" loading="lazy" width="1080" height="2400"></div><figcaption>Products and stock, with barcodes scanned by the phone's camera.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">Features</div>
+      <h2>Everything a tuck shop runs on</h2>
+      <div class="features">
+        <div><h3>Selling</h3><p>Your best sellers on the first screen, search or scan, packs and singles, park a sale, and a sale is never lost when the battery dies.</p></div>
+        <div><h3>USD, ZiG and EcoCash</h3><p>Today's rate once each morning; part cash, part EcoCash; change in USD or ZiG.</p></div>
+        <div><h3>The day's cash</h3><p>Start the day with the change money, money in and out, and a blind count at closing. A cashier never sees what the box should hold.</p></div>
+        <div><h3>Stock</h3><p>Stock never goes below zero. Counts, write-offs (expired, damaged), expiry dates and a shopping list of what's running low, shared on WhatsApp.</p></div>
+        <div><h3>Credit customers</h3><p>Sell on account within a limit, take payments, statements and WhatsApp reminders.</p></div>
+        <div><h3>Suppliers</h3><p>Goods received with the transport spread over the cost, pay now or owe it, send goods back.</p></div>
+        <div><h3>Money and reports</h3><p>Expenses, moving money (EcoCash to cash), the owner's money, profit and loss and 16 reports as PDF.</p></div>
+        <div><h3>The owner's phone</h3><p>See everything on your own phone, synced with the shop phone over the same Wi-Fi or a hotspot. No internet, no monthly costs.</p></div>
+        <div><h3>Safe</h3><p>Each person signs in; the owner approves discounts and refunds with a PIN. Locked backups to share on WhatsApp or Google Drive.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Price</div>
+          <h2>One price. No monthly fees.</h2>
+          <ul class="ticks">
+            <li><strong>Try everything for 10 days</strong>, free, in your own shop.</li>
+            <li><strong>The owner's phone is included:</strong> pair it with the shop phone.</li>
+            <li><strong>Free updates</strong> that keep everything you've entered.</li>
+            <li><strong>Your shop's name and logo</strong> on every receipt.</li>
+          </ul>
+        </div>
+        <div class="card price" id="price">
+          <div class="label">One licence per shop</div>
+          <div class="amount">USD 60<small>once</small></div>
+          <ul>
+            <li>All features, on the shop phone and the owner's phone</li>
+            <li>A step-by-step setup guide</li>
+            <li>Free updates included</li>
+            <li>12 months of support by phone and WhatsApp</li>
+          </ul>
+          <a class="btn solid" style="border-color:var(--sky);background:var(--sky);color:var(--night)" href="https://wa.me/263786669349?text=Hello%20StockBolt%2C%20I%20would%20like%20to%20buy%20StockBolt%20For%20Tuck%20Shops.">Buy on WhatsApp</a>
+          <p class="fine" style="margin-top:14px">Pay once you've tried it. In StockBolt, Settings → Licence → Buy on WhatsApp sends us your phone's code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Getting started</div>
+      <h2>Selling in about half an hour</h2>
+      <div class="steps">
+        <div><h3>Download it</h3><p>Tap <a href="#download">Download for Android</a> on the phone that will be at the counter.</p></div>
+        <div><h3>Follow the guide</h3><p>Our <a href="tuckshop-setup.html">setup guide</a> takes you from install to your first sale. Unsure of a step? WhatsApp us.</p></div>
+        <div><h3>Sell</h3><p>Add your best sellers, start the day with the change money, and sell.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-color:var(--sky);background:var(--mist)">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Bigger shop?</div>
+          <h3 style="font-size:22px">StockBolt for Windows</h3>
+          <p style="margin:6px 0 0;max-width:640px">A counter computer with a receipt printer and barcode scanner: StockBolt For Hardware Shops and StockBolt For Grocery Shops.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line" href="./">For Hardware Shops</a><a class="btn line" href="grocery.html">For Grocery Shops</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="eyebrow">Questions</div>
+      <h2>Straight answers</h2>
+      <div class="faq">
+        <details><summary>Does it need the internet?</summary><p>No. StockBolt works fully offline. Internet is only used to download it, check for updates, share a backup and send us a WhatsApp message.</p></details>
+        <details><summary>What phone do I need?</summary><p>An Android phone with Android 11 or newer and at least 2 GB of memory, the kind most shops already have. About 100 MB of free space. iPhones aren't supported.</p></details>
+        <details><summary>Why isn't it on the Play Store?</summary><p>You download it from this page (or we send it on WhatsApp). Android asks once to allow installing from your browser or WhatsApp; our <a href="tuckshop-setup.html">setup guide</a> shows the screens. Updates come signed by StockBolt and are checked before they install.</p></details>
+        <details><summary>What if the phone is lost or broken?</summary><p>Share a backup off the phone (WhatsApp to yourself, Google Drive or email); StockBolt reminds you each week. Restore it on a new phone with your backup passphrase or recovery key, and we move your licence to the new phone for free. With the owner's phone paired, it can take over as the shop phone.</p></details>
+        <details><summary>Can I see the shop from my own phone?</summary><p>Yes. Pair your phone with the shop phone once; when the phones are near each other (the same Wi-Fi or a hotspot) your phone shows the newest sales, stock, debts and reports. Seeing it from far away comes in a later update.</p></details>
+        <details><summary>Do I need a receipt printer?</summary><p>No. Receipts can be sent as a picture or PDF on WhatsApp. If you want paper, a small 58 mm Bluetooth receipt printer works.</p></details>
+        <details><summary>When can I reach you?</summary><p>Call or WhatsApp +263 78 666 9349 or +263 77 945 6412, or email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a>. Monday to Friday 08:00–17:00, Saturday and Sunday 08:00–13:00.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="download">
+    <div class="wrap">
+      <div class="eyebrow">Download</div>
+      <h2>Try StockBolt free for 10 days</h2>
+      <div class="download">
+        <div>
+          <table class="specs">
+            <tr><td>Phone</td><td>Android 11 or newer, 2 GB of memory or more, about 100 MB free</td></tr>
+            <tr><td>Internet</td><td>Only for the download, updates and sharing backups</td></tr>
+            <tr><td>Optional</td><td>A 58 mm Bluetooth receipt printer; the owner's own Android phone</td></tr>
+            <tr><td>Price</td><td>USD 60 once per shop, after a 10-day free trial</td></tr>
+          </table>
+          <p style="font-size:14px;color:var(--muted);margin:12px 0 0">Installing: open the downloaded file. If Android asks, allow installing from this source, then tap Install. If Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. The <a href="tuckshop-setup.html">setup guide</a> shows each screen.</p>
+        </div>
+        <div class="files">
+          <a href="tuckshop-setup.html" style="border-color:var(--sky);background:var(--mist)"><strong>Setup guide: read this first</strong>Install, set up your shop and make your first sale, step by step</a>
+          <a href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download><strong>StockBolt For Tuck Shops (Android)</strong><span data-download-info>The newest version</span></a>
+          <a href="assets/StockBolt-Tuck-Shops-Product-Sheet.pdf"><strong>Product sheet (PDF)</strong>Two pages to print or share</a>
+          <a href="assets/StockBolt-Master-Services-Agreement.pdf"><strong>Terms (PDF)</strong>Our Master Services Agreement</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#"><img src="assets/logo.png" alt=""><span style="color:#fff">STOCKBOLT<small style="color:#9fd3fb">For Tuck Shops</small></span></a>
+        <p style="margin-top:12px">Sales, stock and money for tuck shops, on an Android phone. Made in Zimbabwe by ByteK &amp; da Ancient Ways.</p>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        Email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a><br>
+        Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a><br>
+        Call or WhatsApp <a href="tel:+263779456412">+263 77 945 6412</a><br>
+        <span style="font-size:13px;color:#8FA6BD">Mon–Fri 08:00–17:00 · Sat–Sun 08:00–13:00</span>
+      </div>
+      <div>
+        <h3>Get it</h3>
+        <a href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a><br>
+        <a href="assets/StockBolt-Tuck-Shops-Product-Sheet.pdf">Product sheet</a><br>
+        <a href="./">For Hardware Shops (Windows)</a><br>
+        <a href="grocery.html">For Grocery Shops (Windows)</a><br>
+        <a href="tuckshop.html">StockBolt For Tuck Shops (Android)</a><br>
+        <a href="assets/StockBolt-Master-Services-Agreement.pdf">Terms</a>
+      </div>
+    </div>
+    <div class="legal">© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). All rights reserved. Screenshots show a fictional demo shop.</div>
+  </div>
+</footer>
+<div class="nextbar" id="nextbar" role="status">
+  <p><strong>Your download has started.</strong><br>Next: open it on the phone, then follow the setup guide.</p>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn" href="tuckshop-setup.html">Open the setup guide</a><button class="close" aria-label="Close" onclick="this.closest('.nextbar').classList.remove('show')">×</button></div>
+</div>
+<script>
+/* "Download for Android" starts the newest app at once. The phone apps share one releases
+   repository; we ask GitHub for the newest release that has THIS app's APK (the universal one,
+   stockbolt-tuckshop-<version>.apk). If GitHub can't be reached, the links open the releases
+   page. */
+(function () {
+  var API = "https://api.github.com/repos/ByteKeith-K/stockbolt-mobile-releases/releases?per_page=30";
+  var links = document.querySelectorAll("[data-download]");
+  var apk = null;
+  var ready = fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) {
+      var rel = null, file = null;
+      (list || []).some(function (r) {
+        if (r.draft || r.prerelease) return false;
+        file = (r.assets || []).filter(function (a) { return /^stockbolt-tuckshop-[0-9.]+\.apk$/i.test(a.name); })[0];
+        rel = r;
+        return !!file;
+      });
+      if (!file) return null;
+      apk = file.browser_download_url;
+      var size = Math.round(file.size / 1048576);
+      var version = String(rel.tag_name || "").replace(/^v/, "");
+      links.forEach(function (a) { a.href = apk; a.setAttribute("download", file.name); });
+      var info = document.querySelector("[data-download-info]");
+      if (info) info.textContent = "Version " + version + ", " + size + " MB, starts downloading at once";
+      return apk;
+    })
+    .catch(function () { return null; });
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var bar = document.getElementById("nextbar");
+      if (bar) { bar.classList.add("show"); setTimeout(function () { bar.classList.remove("show"); }, 12000); }
+      if (apk) return;
+      e.preventDefault();
+      var fallback = a.getAttribute("href");
+      ready.then(function (url) { window.location.href = url || fallback; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
