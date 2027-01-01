@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setup guide — StockBolt For Hardware Shops (Android) · Setting up StockBolt For Hardware Shops — step-by-step guide</title>
-<meta name="description" content="Set up StockBolt For Hardware Shops on an Android phone in about half an hour: download, install, the setup wizard, products (or import them), prices, your first sale, suppliers, staff, the owner's phone and backups. Stuck? Call or WhatsApp us.">
+<meta name="description" content="Set up StockBolt For Hardware Shops on an Android phone in about half an hour: download, install, the setup wizard, products (or import them), prices, your first sale, suppliers, staff, backups and connecting more phones. Stuck? Call or WhatsApp us.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,8 @@
     <a href="#products">3. Your products and prices</a>
     <a href="#first">4. Your first sale</a>
     <a href="#buying">5. Suppliers, orders and labels</a>
-    <a href="#staff">6. Staff, the owner's phone, backups</a>
+    <a href="#staff">6. Staff and backups</a>
+    <a href="#phones">7. More than one phone</a>
     <a href="#licence">The trial and buying</a>
     <a href="#problems">If something goes wrong</a>
   </nav>
@@ -128,7 +129,7 @@
     <section id="before">
       <h2>Before you start</h2>
       <ul class="check">
-        <li>An Android phone with <strong>Android 11 or newer</strong>, at least <strong>2 GB</strong> of memory, a camera and about <strong>100 MB</strong> free. This becomes the <strong>shop phone</strong>.</li>
+        <li>An Android phone with <strong>Android 11 or newer</strong>, at least <strong>2 GB</strong> of memory, a camera and about <strong>100 MB</strong> free. This becomes the <strong>selling phone</strong>.</li>
         <li>Internet for the download only. StockBolt works without internet afterwards.</li>
         <li>The shop's name, address and phone number, its TIN and VAT number if registered, and today's exchange rate (for example USD 1 = ZiG 26.50).</li>
         <li>Paper and a pen, for the owner's <strong>recovery key</strong>.</li>
@@ -139,7 +140,7 @@
     <section id="install">
       <h2><span class="step-tag">STEP 1</span>Install StockBolt</h2>
       <ol>
-        <li>On the shop phone, open this page and tap <a href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a>, or open the file we sent you on WhatsApp. The file's name starts with <strong>stockbolt-hardware</strong>.</li>
+        <li>On the phone the shop will sell on, open this page and tap <a href="https://github.com/ByteKeith-K/stockbolt-mobile-releases/releases" data-download>Download for Android</a>, or open the file we sent you on WhatsApp. The file's name starts with <strong>stockbolt-hardware</strong>.</li>
         <li>Open the downloaded file. If Android says installing from this source isn't allowed, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</li>
         <li>If Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
         <li>Open <strong>StockBolt For Hardware Shops</strong> from the phone's apps.</li>
@@ -155,6 +156,7 @@
         <li><strong>Business identity:</strong> the shop's name, address, phone numbers and logo.</li>
         <li><strong>Currencies, tax, receipts:</strong> USD and ZiG with today's rate; VAT only if registered.</li>
         <li><strong>Your account:</strong> a username, a password and a 4-digit PIN.</li>
+        <li><strong>Who will use this phone:</strong> <em>Only me</em>; <em>My staff. It stays at the shop</em>; or <em>Me now. My staff will sell on another phone</em>. Change it any time in Settings → Users.</li>
         <li><strong>Backups and the recovery key:</strong> a backup passphrase, and the recovery key written on paper.</li>
       </ol>
       <p>Then Settings → <strong>Shop features</strong>: quotations and the wholesale price are on; switch on <strong>Price levels</strong>, <strong>serial numbers</strong> for machines and <strong>Messages between staff</strong> if you use them.</p>
@@ -186,10 +188,23 @@
     </section>
 
     <section id="staff">
-      <h2><span class="step-tag">STEP 6</span>Staff, the owner's phone and backups</h2>
-      <p>Settings → Users: add each person with a title (Cashier, Salesperson, Manager or your own) and a temporary password, and choose what they may do. A <strong>Manager</strong> approves with their own PIN when you are out. Menu → <strong>Staff</strong>: everyone who works for you, advances and <strong>Pay salaries</strong> with payslips. Settings → <strong>Backup</strong> → <strong>Share backup</strong> to WhatsApp, Google Drive or email at least once a week. To see the shop on your own phone: Settings → <strong>Phones</strong> → <strong>Add the owner's phone</strong>, then on your phone choose <strong>This is the owner's phone</strong> and scan the code (same Wi-Fi or a hotspot).</p>
+      <h2><span class="step-tag">STEP 6</span>Staff and backups</h2>
+      <p>Settings → Users: add each person with a title (Cashier, Salesperson, Manager or your own) where they will work (on this phone or on their own) and a temporary password, and choose what they may do. A <strong>Manager</strong> approves with their own PIN when you are out. Menu → <strong>Staff</strong>: everyone who works for you, advances and <strong>Pay salaries</strong> with payslips. Settings → <strong>Backup</strong> → <strong>Share backup</strong> to WhatsApp, Google Drive or email at least once a week.</p>
       <h3>Let StockBolt look after the shop</h3>
       <p>On your dashboard: <strong>Things to check</strong> (items taken off sales, cash that is short and more), the <strong>Count of the day</strong> and <strong>Safe to take out</strong>. In Settings → <strong>Security</strong>, type your number: when staff end a shift, a closing message is ready for them to send you by SMS or WhatsApp. Switch off anything you don't want.</p>
+    </section>
+
+    <section id="phones">
+      <h2><span class="step-tag">STEP 7</span>More than one phone (optional)</h2>
+      <p>The shop sells on one phone, the <strong>selling phone</strong>. Your own phone, and one for each person you choose, connect to it and get everything from it when the phones are near each other: the same Wi-Fi or one phone's hotspot, no internet.</p>
+      <h3>Connect a phone</h3>
+      <ol>
+        <li>On the selling phone, signed in as the owner: Settings → <strong>Phones</strong> → <strong>Connect a phone</strong>, and choose whose phone it is. It shows a code.</li>
+        <li>On the other phone: install StockBolt, open it, choose <strong>Connect to a shop</strong> and scan the code (or type it).</li>
+        <li>That person signs in with their own username and password. They see and do only what you allow; selling stays on the selling phone.</li>
+      </ol>
+      <h3>You set up on your phone, your staff sell on another</h3>
+      <p>End the open shift first. On your phone: Settings → <strong>Phones</strong> → <strong>Let my staff sell on another phone</strong>, then scan the code there. The selling moves with everything in it, and your phone stays yours, to check the shop from. To sell yourself again: <strong>Sell on this phone</strong>, on the same page.</p>
     </section>
 
     <section id="licence">
