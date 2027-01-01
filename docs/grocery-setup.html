@@ -220,14 +220,16 @@
       </ol>
       <div class="note">Stock can never go below zero: a product with no stock can't be sold until you add stock.</div>
 
-      <h3>4. Open the first shift</h3>
-      <p>Sign in as the cashier. On the <strong>Till</strong> page, click <strong>Open shift</strong>, count the cash in the drawer (the float) and type it in.</p>
+      <h3>4. Start the first shift</h3>
+      <p>Sign in as the cashier. On the <strong>Till</strong> page, click <strong>Start my shift</strong> and type how much money is in the till now.</p>
 
       <h3>5. Make a test sale</h3>
       <p>On the <strong>POS</strong> page, scan or search a product, press <strong>PAY (F12)</strong>, choose <strong>Cash</strong>, type what the customer gave and finish. StockBolt shows the change to give, and the receipt prints (or opens as a PDF).</p>
 
-      <h3>6. Close the shift and the day</h3>
-      <p>The cashier clicks <strong>Close shift</strong> and types the cash counted. They don't see the expected amount first. StockBolt then shows whether it matches, and you or a manager can open <strong>How the cash adds up</strong> to see why. At the end of the day click <strong>Close today</strong>: a backup runs and the day report opens. If nobody closes it, the day closes by itself when the next shift opens. To trade again after closing, click <strong>Reopen today</strong>.</p>
+      <h3>6. Count the money, finish for today</h3>
+      <p>On the <strong>Till</strong> page the cashier clicks <strong>Count the money</strong>: count note by note, check what was typed, and say how much stays in the till and who has the rest. That finishes the shift. They are never told whether it was right. If it wasn't, selling goes on, and you find it in <strong>Money to check</strong> on the Till page: ask, then say what happened (it was typed wrongly, something was paid for, the person pays it back…). When staff hand you money, StockBolt asks you whether you received it.</p>
+      <p><strong>Count it yourself now and then.</strong> StockBolt knows only what people type. Till → <strong>Check the till now</strong> compares the money while the shift goes on.</p>
+      <p>After the last count you or a manager click <strong>Finish for today</strong>: a backup runs and the day report opens. If nobody does, the day is finished by itself when the next shift starts. To go on selling the same day, click <strong>Sell again today</strong>.</p>
       <h3>7. Let StockBolt look after the shop</h3>
       <p>On the owner's dashboard: <strong>Things to check</strong> (items taken off sales, cash that is short and more), <strong>Count of the day</strong> (staff count 5 products, and you see what is missing) and <strong>Safe to take out</strong>. In <strong>Settings → Security</strong>, type your number for the closing message, and switch off anything you don't want.</p>
     </section>
@@ -259,11 +261,11 @@
       <h2>The daily routine</h2>
       <h3>Cashier</h3>
       <ol>
-        <li>Sign in with their own name. Open the shift on the <strong>Till</strong> page and count the float.</li>
+        <li>Sign in with their own name. Start the shift on the <strong>Till</strong> page with the money that is in the till.</li>
         <li>Sell on the <strong>POS</strong>: scan or search, <strong>PAY (F12)</strong>, choose how the customer pays, give the change shown.</li>
         <li>A discount, refund or price change may need a manager: the manager types their PIN on the cashier's screen, or approves it from the bell on another computer.</li>
         <li>Going on break: click the <strong>lock</strong> at the top. The shift and the cart stay as they are.</li>
-        <li>End of shift: <strong>Close shift</strong>, count the cash honestly, then sign out.</li>
+        <li>End of shift: <strong>Count the money</strong> on the Till page, then sign out.</li>
       </ol>
       <h3>Manager</h3>
       <ol>
@@ -294,11 +296,11 @@
         <tr><td>"…its database could not be set up"</td><td>Run the same installer again. Still failing: call us.</td></tr>
         <tr><td>"StockBolt is already open"</td><td>It's already running: use that window (check the taskbar). To change user, sign out there first.</td></tr>
         <tr><td>"Out of stock." on a sale</td><td>Add stock: Inventory → Products → <strong>Add stock</strong>, or receive the delivery.</td></tr>
-        <tr><td>"…'s shift is open on this till"</td><td>That person (or a manager) closes their shift on the Till page first. If your staff share one drawer, a manager can turn on <strong>Cashiers share one cash box</strong> in Settings → Rules &amp; limits.</td></tr>
-        <tr><td>The day is closed</td><td>A manager clicks <strong>Reopen today</strong> on the Till page.</td></tr>
+        <tr><td>"…'s shift is open on this till"</td><td>That person (or a manager) counts the money on the Till page first. If your staff share one till, a manager can turn on <strong>Staff share one till</strong> in Settings → Rules &amp; limits.</td></tr>
+        <tr><td>"Finished for today"</td><td>You or a manager click <strong>Sell again today</strong> on the Till page, or type a PIN for the cashier.</td></tr>
         <tr><td>The power went off during a sale</td><td>Switch the computers back on and open StockBolt: the sale on screen comes back. Press <strong>Pay</strong> again only if it's still there; if StockBolt says <strong>This sale was already saved</strong>, it was, so don't take the money twice. Nothing that was saved is lost.</td></tr>
         <tr><td>"The database stopped responding"</td><td>On a second till: the main computer is off or the cable, router or hotspot dropped. Wait until it's back and press <strong>Pay</strong> again; the sale is never saved twice.</td></tr>
-        <tr><td>The cash count doesn't match</td><td>Count again. If it's still different, a manager adds a short note explaining it on the Till page.</td></tr>
+        <tr><td>The money isn't right</td><td>Selling goes on. Till → <strong>Money to check</strong>: see how it adds up, and say what happened when you know. If a number was typed wrongly, type the right one there.</td></tr>
         <tr><td>The second PC can't find the main computer</td><td>Both must be connected to the same cable, router or hotspot, with the main computer switched on. Type the main computer's name or address in the box: the main computer shows both under <strong>Settings → Computers → Connect a computer</strong>. Some phone hotspots keep devices apart; if typing the address doesn't work either, use another hotspot, a router or a cable.</td></tr>
         <tr><td>Anything else</td><td>Call or WhatsApp <a href="tel:+263786669349">+263 78 666 9349</a> or <a href="tel:+263779456412">+263 77 945 6412</a>, or email <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a>. A photo of the screen helps.</td></tr>
       </table>
@@ -321,7 +323,7 @@
   </main>
 </div>
 
-<footer>© 2026 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). <a href="grocery.html">StockBolt website</a> · <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a></footer>
+<footer>© 2026–2027 Tinotenda Keith Jekeni (ByteK) and Prince Vavirai (da Ancient Ways). <a href="grocery.html">StockBolt website</a> · <a href="mailto:stockboltzim@gmail.com">stockboltzim@gmail.com</a></footer>
 
 <script>
 (function () {
